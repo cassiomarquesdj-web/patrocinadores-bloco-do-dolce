@@ -2,343 +2,794 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Patrocinadores · Bloco do Dolce Carnaval 2027</title>
-<meta name="description" content="Vitrine 3D dos espaços de patrocínio do Bloco do Dolce, Carnaval 2027: cotas Ouro, Prata e Bronze.">
 <style>
-:root{--gold:#e9b949;--ink:#0b0d12;--glass:rgba(12,14,20,.78);--line:rgba(233,185,73,.28);--tx:#f3efe6;--mut:#a9a699}
-*{box-sizing:border-box;margin:0}
-html,body{height:100%;background:#0b0d12;color:var(--tx);font-family:Bahnschrift,"Segoe UI",system-ui,sans-serif;overflow:hidden}
-canvas{display:block;position:fixed;inset:0;width:100%;height:100%;touch-action:none}
-.panel{position:fixed;background:var(--glass);border:1px solid var(--line);border-radius:14px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-#brand{top:16px;left:16px;display:flex;gap:14px;align-items:center;padding:10px 18px 10px 12px}
-#brand img{height:42px;display:block}
-#brand b{display:block;font-size:17px;letter-spacing:.02em}
-#brand span{font-size:12px;color:var(--mut)}
-#tiers{top:16px;right:16px;width:290px;padding:6px}
-#tiers h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding:10px 12px 6px;font-weight:600}
-.tier{display:grid;grid-template-columns:14px 1fr auto;gap:2px 12px;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:11px 12px;border-radius:10px;cursor:pointer;align-items:center}
-.tier:hover,.tier.on{background:rgba(255,255,255,.07)}
-.tier i{grid-row:1/3;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 28%,transparent)}
-.tier strong{font-size:15px}
-.tier em{font-style:normal;font-size:12px;color:var(--mut);grid-column:2}
-.tier u{text-decoration:none;font-size:20px;font-weight:700;color:var(--c);grid-row:1/3;grid-column:3}
-#note{font-size:11px;color:var(--mut);padding:8px 12px 10px;line-height:1.4}
-#dock{bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:6px}
-#dock button{background:none;border:0;color:var(--mut);font:inherit;font-size:12px;padding:9px 16px;border-radius:9px;cursor:pointer;min-width:74px}
-#dock button:hover{color:var(--tx);background:rgba(255,255,255,.06)}
-#dock button.on{background:var(--gold);color:#1a1405;font-weight:700}
-#card{left:16px;bottom:16px;width:min(340px,calc(100vw - 32px));padding:16px 18px 18px;display:none}
-#card.show{display:block}
-#card small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--c,var(--gold));font-weight:700}
-#card h3{font-size:20px;margin:4px 0 8px}
-#card p{font-size:13.5px;line-height:1.5;color:#d6d2c6}
-#card .x{position:absolute;top:8px;right:10px;background:none;border:0;color:var(--mut);font-size:20px;cursor:pointer;line-height:1}
-#cta{display:inline-block;margin-top:14px;background:var(--gold);color:#1a1405;font-weight:700;font-size:13px;padding:10px 16px;border-radius:9px;text-decoration:none}
-#credit{right:16px;bottom:16px;padding:8px 14px;font-size:12px;color:var(--mut)}
-#credit b{color:var(--tx)}
-#hint{position:fixed;top:78px;left:50%;transform:translateX(-50%);font-size:12px;color:#fff;opacity:.8;background:rgba(0,0,0,.35);padding:6px 14px;border-radius:99px;pointer-events:none;transition:opacity .6s}
-#load{position:fixed;inset:0;background:#0b0d12;display:grid;place-items:center;z-index:9;transition:opacity .7s}
-#load img{width:200px;animation:p 1.6s ease-in-out infinite}
-@keyframes p{50%{opacity:.45}}
-@media(max-width:900px){#tiers{top:auto;bottom:84px;right:16px;left:16px;width:auto;display:grid;grid-template-columns:repeat(3,1fr)}#tiers h2,#note{display:none}.tier{grid-template-columns:1fr;justify-items:center;text-align:center;padding:8px 4px}.tier i{display:none}.tier u{grid-row:auto;grid-column:1;font-size:16px}.tier em{display:none}#credit{display:none}#dock button{min-width:0;padding:9px 10px}#card{bottom:150px}}
-@media(max-width:560px){#brand img{height:32px}#brand span{display:none}#hint{display:none}}
+  :root{--ink:#0e0e14;--panel:rgba(14,14,20,.92);--line:rgba(233,185,73,.38);--gold:#e9b949;--text:#f3efe6;--muted:#bdb7a8;--ease:cubic-bezier(.16,1,.3,1)}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(--text);font-family:"Bahnschrift","Segoe UI",Arial,sans-serif}
+  ::selection{background:var(--gold);color:#111}
+  canvas{display:block;outline:none}
+  button,summary{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+  #brand{position:fixed;left:16px;top:16px;z-index:3;padding:10px 14px 10px 10px;display:flex;align-items:center;gap:10px}
+  #brand img{width:84px;height:auto;display:block}
+  #brand b{display:block;font-size:15px;letter-spacing:.3px}
+  #brand span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+  #layers{position:fixed;right:16px;top:16px;z-index:3;min-width:190px}
+  #layers summary{list-style:none;cursor:pointer;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;font-size:14px;border-radius:12px}
+  #layers summary::-webkit-details-marker{display:none}
+  #layers summary svg{transition:transform .3s var(--ease)}
+  #layers[open] summary svg{transform:rotate(180deg)}
+  #layers .list{padding:2px 14px 12px;display:grid;gap:2px}
+  .sw{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0;font-size:14px;cursor:pointer;min-height:36px}
+  .sw input{appearance:none;width:36px;height:20px;border-radius:10px;background:#3a3a46;position:relative;cursor:pointer;transition:background .25s;margin:0;flex:none}
+  .sw input::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .25s var(--ease)}
+  .sw input:checked{background:var(--gold)}
+  .sw input:checked::after{transform:translateX(16px);background:#111}
+  #dock{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:3;display:flex;gap:4px;padding:6px;max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
+  #dock::-webkit-scrollbar{display:none}
+  #dock button{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:72px;padding:9px 12px 8px;background:transparent;border:1px solid transparent;border-radius:9px;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+  #dock button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+  #dock button:hover{background:rgba(233,185,73,.12);color:var(--text)}
+  #dock button[aria-pressed="true"]{background:var(--gold);color:#111;border-color:var(--gold)}
+  #dock .sep{width:1px;background:var(--line);margin:6px 4px;flex:none}
+  #card{position:fixed;left:16px;bottom:96px;z-index:3;width:min(340px,calc(100vw - 32px));padding:16px 18px 16px;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .3s var(--ease),transform .3s var(--ease)}
+  #card.on{opacity:1;transform:none;pointer-events:auto}
+  #card h2{margin:0 28px 6px 0;font-size:18px;line-height:1.2}
+  #card p{margin:0;font-size:14px;line-height:1.5;color:#e3ddd0;max-width:60ch}
+  #card .x{position:absolute;right:8px;top:8px;width:32px;height:32px;border-radius:8px;border:0;background:transparent;cursor:pointer;color:var(--muted)}
+  #card .x:hover{background:rgba(255,255,255,.08);color:var(--text)}
+  #hint{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:2;padding:8px 14px;font-size:13px;color:var(--muted);border-radius:999px;transition:opacity .6s;white-space:nowrap}
+  #hint.off{opacity:0;pointer-events:none}
+  #load{position:fixed;inset:0;z-index:9;background:var(--ink);display:grid;place-items:center;transition:opacity .6s,visibility .6s}
+  #credit{position:fixed;right:16px;bottom:22px;z-index:2;padding:8px 12px;font-size:12.5px;color:var(--muted);border-radius:999px}
+  #credit b{color:var(--text);font-weight:600}
+  #load p{margin:14px 0 0;font-size:12px}
+  @media (max-width:900px){#credit{display:none}}
+  #load.off{opacity:0;visibility:hidden}
+  #load div{text-align:center;color:var(--muted);font-size:14px}
+  #load img{width:220px;display:block;margin:0 auto 14px}
+  #load i{display:block;width:120px;height:3px;margin:0 auto;background:#2a2a34;border-radius:2px;overflow:hidden;position:relative}
+  #load i::after{content:"";position:absolute;inset:0;width:40%;background:var(--gold);animation:ld 1.1s infinite var(--ease)}
+  @keyframes ld{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
+  @media (max-width:720px){
+    #brand img{width:56px}#brand span{display:none}
+    #hint{display:none}
+    #layers{min-width:0}
+    #dock button{min-width:62px;padding:8px 8px 7px}
+    #card{bottom:92px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important}}
+  #tiers{position:fixed;left:16px;top:86px;z-index:3;width:272px;padding:6px}
+  #tiers h2{margin:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:10px 12px 6px;font-weight:600}
+  #tiers p{margin:0;font-size:11px;color:var(--muted);padding:8px 12px 10px;line-height:1.4}
+  .tier{display:grid;grid-template-columns:14px 1fr auto;gap:2px 12px;width:100%;text-align:left;background:none;border:0;padding:10px 12px;border-radius:9px;cursor:pointer;align-items:center}
+  .tier:hover{background:rgba(255,255,255,.07)}
+  .tier i{grid-row:1/3;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 28%,transparent)}
+  .tier strong{font-size:15px}.tier em{font-style:normal;font-size:12px;color:var(--muted);grid-column:2}
+  .tier u{text-decoration:none;font-size:20px;font-weight:700;color:var(--c);grid-row:1/3;grid-column:3}
+  #cta{display:inline-block;margin-top:12px;background:var(--gold);color:#1a1405;font-weight:700;font-size:13px;padding:10px 16px;border-radius:9px;text-decoration:none}
+  @media (max-width:900px){#tiers{display:none}}
 </style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
 </head>
 <body>
-<div id="load"><img src="logo.png" alt="Bloco do Dolce"></div>
-<canvas id="c"></canvas>
+<div id="load"><div><img src="logo.png" alt="Bloco do Dolce Carnaval 2027">Montando a vitrine…<i></i><p>Desenvolvido por Marques Lab</p></div></div>
 
-<div id="brand" class="panel"><img src="logo.png" alt="Dolce"><div><b>Vitrine de patrocinadores</b><span>Bloco do Dolce · Carnaval 2027</span></div></div>
+<header id="brand" class="panel">
+  <img src="logo.png" alt="">
+  <div><b>Vitrine de patrocinadores</b><span>Arena da folia · Carnaval 2027</span></div>
+</header>
 
 <aside id="tiers" class="panel">
   <h2>Cotas de patrocínio</h2>
-  <button class="tier" data-t="ouro" style="--c:#f4c542"><i></i><strong>Ouro</strong><u>2</u><em>Letreiro na fachada do pavilhão</em></button>
-  <button class="tier" data-t="prata" style="--c:#cfd8e3"><i></i><strong>Prata</strong><u>4</u><em>Totens verticais na praça</em></button>
-  <button class="tier" data-t="bronze" style="--c:#e08a4a"><i></i><strong>Bronze</strong><u>8</u><em>Muro de marcas da entrada</em></button>
-  <p id="note">Proposta de cotas. Valores e benefícios sob consulta com a organização do bloco.</p>
+  <button class="tier" data-v="ouro" style="--c:#f4c542"><i></i><strong>Ouro</strong><u>2</u><em>Torres de marca na entrada norte</em></button>
+  <button class="tier" data-v="prata" style="--c:#cfd8e3"><i></i><strong>Prata</strong><u>3</u><em>Frente dos bares, na calçada do Dolce</em></button>
+  <button class="tier" data-v="bronze" style="--c:#e08a4a"><i></i><strong>Bronze</strong><u>8</u><em>Banners nas grades da arena</em></button>
+  <p>Proposta de cotas. Valores e benefícios sob consulta com a organização do bloco.</p>
 </aside>
 
-<div id="card" class="panel"><button class="x" aria-label="Fechar">×</button><small></small><h3></h3><p></p><a id="cta" hidden target="_blank" rel="noopener">Quero este espaço</a></div>
+<details id="layers" class="panel" open>
+  <summary>Camadas <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="list">
+    <label class="sw">Espaços de patrocínio<input type="checkbox" data-l="patro" checked></label>
+    <label class="sw">Grades e arena<input type="checkbox" data-l="grades" checked></label>
+    <label class="sw">Carretinha de som<input type="checkbox" data-l="carreta" checked></label>
+    <label class="sw">Luzes moving<input type="checkbox" data-l="moving" checked></label>
+    <label class="sw">Arte no chão<input type="checkbox" data-l="arte" checked></label>
+    <label class="sw">Estacionamento<input type="checkbox" data-l="estac" checked></label>
+    <label class="sw">Banheiros<input type="checkbox" data-l="wc" checked></label>
+    <label class="sw">Rótulos<input type="checkbox" data-l="labels" checked></label>
+  </div>
+</details>
 
-<nav id="dock" class="panel">
-  <button data-v="geral" class="on">Visão geral</button>
-  <button data-v="torre">Torre</button>
-  <button data-v="ouro">Ouro</button>
-  <button data-v="prata">Prata</button>
-  <button data-v="bronze">Bronze</button>
-</nav>
 <div id="credit" class="panel">Desenvolvido por <b>Marques Lab</b></div>
-<div id="hint">Arraste para girar · role para aproximar · clique nos espaços</div>
 
-<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+<div id="hint" class="panel">Arraste para girar · role para aproximar · clique nos espaços de patrocínio</div>
+
+<aside id="card" class="panel" role="status" aria-live="polite">
+  <button class="x" aria-label="Fechar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <h2></h2><p></p>
+</aside>
+
+<nav id="dock" class="panel" aria-label="Pontos de vista">
+  <button data-v="aerea" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.6"/></svg>Aérea</button>
+  <button data-v="rua"><svg viewBox="0 0 24 24"><path d="M9 21 11 4M15 21 13 4M12 8v2M12 14v2"/></svg>Rua</button>
+  <button data-v="palco"><svg viewBox="0 0 24 24"><path d="M3 18h18M5 18V9h14v9M8 9V5M16 9V5M8 5h8"/></svg>Palco</button>
+  <button data-v="entrada"><svg viewBox="0 0 24 24"><path d="M5 21V9a7 7 0 0 1 14 0v12M12 21V12m0 0-3 3m3-3 3 3"/></svg>Entrada</button>
+  <button data-v="carreta"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="13" height="12" rx="1"/><circle cx="9" cy="10" r="2"/><circle cx="14" cy="10" r="2"/><circle cx="8" cy="19" r="1.6"/><circle cx="15" cy="19" r="1.6"/><path d="M18 14h3"/></svg>Carreta</button>
+  <button data-v="ouro"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="m9 13-2 8 5-3 5 3-2-8"/></svg>Ouro</button>
+  <button data-v="prata"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="m9 13-2 8 5-3 5 3-2-8"/></svg>Prata</button>
+  <button data-v="bronze"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="m9 13-2 8 5-3 5 3-2-8"/></svg>Bronze</button>
+  <button data-v="wc"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M14 12h.01M6 6h12"/></svg>Banheiros</button>
+  <span class="sep"></span>
+  <button id="bNight" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>Noite</button>
+  <button id="bSpin" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v4h-4"/></svg>Girar</button>
+</nav>
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from './lib/OrbitControls.js';
-import {Reflector} from './lib/Reflector.js';
 
-/* ====== CONTATO (preencha para mostrar o botão "Quero este espaço") ====== */
-const CONTATO={whatsapp:'', email:''};   // whatsapp: só números com DDI, ex. 5591999999999
+const M = 0.07;                         // 1px do croqui = 0.07 m
+const X = v => v*M, Z = v => v*M;
 
-const TIERS={
-  ouro:{name:'Cota Ouro',c:'#f4c542',txt:'Letreiro de fachada, acima das duas entradas do pavilhão. É a maior marca da arena e aparece em todas as fotos e vídeos de quem entra.'},
-  prata:{name:'Cota Prata',c:'#cfd8e3',txt:'Totem vertical de 3 m na praça de entrada, no caminho do público, entre a rua e o pavilhão.'},
-  bronze:{name:'Cota Bronze',c:'#e08a4a',txt:'Placa no muro de marcas, na frente do pavilhão. É o fundo clássico das fotos do bloco.'}
-};
-
-const $=s=>document.querySelector(s);
-const shot=location.search.includes('shot');
-const renderer=new THREE.WebGLRenderer({canvas:$('#c'),antialias:true,powerPreference:'high-performance'});
+const renderer = new THREE.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.outputColorSpace=THREE.SRGBColorSpace;
-renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
-renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-const scene=new THREE.Scene();
-scene.fog=new THREE.Fog(0x9cc9d8,70,230);
-const camera=new THREE.PerspectiveCamera(42,1,.1,600);
-const controls=new OrbitControls(camera,renderer.domElement);
-controls.enableDamping=true; controls.dampingFactor=.07; controls.maxPolarAngle=Math.PI*.495; controls.minDistance=4; controls.maxDistance=70;
+renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
 
-/* ---------- céu ---------- */
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x8fc3f0);
+scene.fog = new THREE.Fog(0x8fc3f0, 90, 260);
+const camera = new THREE.PerspectiveCamera(50, innerWidth/innerHeight, 0.1, 500);
+/* ===== estilo vitrine: céu com nuvens + reflexo no chão molhado ===== */
 function skyTexture(){
   const c=document.createElement('canvas'); c.width=2048; c.height=1024; const x=c.getContext('2d');
   const g=x.createLinearGradient(0,0,0,1024);
   g.addColorStop(0,'#15628e'); g.addColorStop(.32,'#2f86ae'); g.addColorStop(.47,'#8fc6d9'); g.addColorStop(.5,'#f4d6a8'); g.addColorStop(.56,'#9a8a78'); g.addColorStop(1,'#3a3a40');
   x.fillStyle=g; x.fillRect(0,0,2048,1024);
-  let s=7; const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  let sd=7; const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
   for(let i=0;i<150;i++){ const cx=r()*2048, cy=90+r()*330, rw=90+r()*260, rh=14+r()*34; x.save(); x.translate(cx,cy); x.scale(rw/rh,1);
     const gr=x.createRadialGradient(0,0,0,0,0,rh); gr.addColorStop(0,'rgba(255,255,255,'+(.10+r()*.22)+')'); gr.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=gr; x.beginPath(); x.arc(0,0,rh,0,6.3); x.fill(); x.restore(); }
   const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.mapping=THREE.EquirectangularReflectionMapping; return t;
 }
 const skyTex=skyTexture();
-const sky=new THREE.Mesh(new THREE.SphereGeometry(400,48,24),new THREE.MeshBasicMaterial({map:skyTex,side:THREE.BackSide,fog:false,depthWrite:false}));
-sky.rotation.y=Math.PI*.9; scene.add(sky);
-{ const pm=new THREE.PMREMGenerator(renderer); scene.environment=pm.fromEquirectangular(skyTex).texture; scene.environmentIntensity=.9; }
+const skyDome=new THREE.Mesh(new THREE.SphereGeometry(420,48,24),new THREE.MeshBasicMaterial({map:skyTex,side:THREE.BackSide,fog:false,depthWrite:false}));
+skyDome.rotation.y=Math.PI*.9; skyDome.renderOrder=-1; scene.add(skyDome);
+{ const pm=new THREE.PMREMGenerator(renderer); scene.environment=pm.fromEquirectangular(skyTex).texture; scene.environmentIntensity=.75; }
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.0;
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.maxPolarAngle = Math.PI/2 - 0.02;
+controls.enableDamping = true;
 
-/* ---------- luz ---------- */
-scene.add(new THREE.HemisphereLight(0xbfe3f2,0x8a6a4a,.7));
-const sun=new THREE.DirectionalLight(0xffe0b0,3.1); sun.position.set(-26,30,34); sun.castShadow=true;
-sun.shadow.mapSize.set(2048,2048); Object.assign(sun.shadow.camera,{left:-48,right:48,top:40,bottom:-40,near:5,far:140}); sun.shadow.bias=-.0004; sun.shadow.normalBias=.03;
-scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xcfe6ff, 0x66605a, 1.0));
+const sun = new THREE.DirectionalLight(0xfff1d6, 2.2);
+sun.position.set(X(120), 60, Z(-100));
+sun.castShadow = true;
+sun.shadow.mapSize.set(4096,4096);
+Object.assign(sun.shadow.camera,{left:-45,right:45,top:45,bottom:-45,near:1,far:220});
+sun.target.position.set(X(330), 0, Z(500));
+scene.add(sun, sun.target);
 
-/* ---------- chão molhado ---------- */
-{
-  const refl=new Reflector(new THREE.PlaneGeometry(500,500),{color:0x8896a2,textureWidth:1024,textureHeight:1024,clipBias:.003});
-  refl.rotation.x=-Math.PI/2; scene.add(refl);
-  const N=2048, c=document.createElement('canvas'); c.width=c.height=N; const x=c.getContext('2d');
-  x.fillStyle='rgba(30,34,42,.9)'; x.fillRect(0,0,N,N);
-  let s=11; const r=()=>(s=(s*16807)%2147483647)/2147483647;
-  for(let i=0;i<4200;i++){ x.fillStyle=`rgba(${r()>.5?255:0},${r()>.5?255:0},${r()>.5?255:0},.018)`; x.fillRect(r()*N,r()*N,3+r()*14,3+r()*14); }
-  const M=N/160, px=v=>(v+80)*M, pz=v=>(v+60)*M;
-  x.strokeStyle='rgba(255,255,255,.55)'; x.lineWidth=5;
-  for(let k=-6;k<=6;k++){ x.beginPath(); x.moveTo(px(k*4.5),pz(22)); x.lineTo(px(k*4.5),pz(28)); x.stroke(); }
-  x.beginPath(); x.moveTo(px(-27),pz(22)); x.lineTo(px(27),pz(22)); x.stroke();
-  x.globalCompositeOperation='destination-out';
-  for(let i=0;i<13;i++){ const cx=r()*N, cy=r()*N, rw=60+r()*170, rh=30+r()*70; x.save(); x.translate(cx,cy); x.scale(rw/rh,1);
-    const g=x.createRadialGradient(0,0,0,0,0,rh); g.addColorStop(0,'rgba(0,0,0,.92)'); g.addColorStop(.6,'rgba(0,0,0,.7)'); g.addColorStop(1,'rgba(0,0,0,0)'); x.fillStyle=g; x.beginPath(); x.arc(0,0,rh,0,6.3); x.fill(); x.restore(); }
-  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8;
-  const o=new THREE.Mesh(new THREE.PlaneGeometry(160,160),new THREE.MeshStandardMaterial({map:t,transparent:true,roughness:.55,metalness:.1,depthWrite:false}));
-  o.rotation.x=-Math.PI/2; o.position.set(0,.02,20); o.receiveShadow=true; scene.add(o);
+let _mark=0,_layer='base';
+function section(name){const n=scene.children.length;for(let i=_mark;i<n;i++){const o=scene.children[i];if(o.userData.layer===undefined)o.userData.layer=_layer}_mark=n;_layer=name}
+const mats = {};
+const loader=new THREE.TextureLoader();
+const mat = (c,o={}) => new THREE.MeshStandardMaterial({color:c,roughness:.85,metalness:0,...o});
+// caixa em coordenadas do croqui (px) e altura em metros
+function box(x0,y0,x1,y1,h0,h1,material,shadow=true){
+  const m = new THREE.Mesh(new THREE.BoxGeometry((x1-x0)*M,h1-h0,(y1-y0)*M), material);
+  m.position.set(X((x0+x1)/2), (h0+h1)/2, Z((y0+y1)/2));
+  m.castShadow = shadow; m.receiveShadow = true;
+  scene.add(m); return m;
+}
+function label(text,{size=1.2,color='#fff',bg=null,w=512,h=128}={}){
+  const c=document.createElement('canvas'); c.width=w; c.height=h;
+  const g=c.getContext('2d');
+  if(bg){g.fillStyle=bg;g.beginPath();g.roundRect(4,4,w-8,h-8,24);g.fill();}
+  g.fillStyle=color; g.font=`700 ${h*0.52}px Bahnschrift, Segoe UI, Arial`;
+  g.textAlign='center'; g.textBaseline='middle'; g.fillText(text,w/2,h/2+4);
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace;
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthTest:true}));
+  s.scale.set(size*w/h,size,1); s.renderOrder=10; s.userData.label=true; s.userData.base=size; s.userData.asp=w/h; return s;
+}
+function flatLabel(text,px,py,rot,size,color){
+  const s=label(text,{size:1,color,w:1024,h:128});
+  const c=s.material.map; const m=new THREE.Mesh(new THREE.PlaneGeometry(size*8,size), new THREE.MeshBasicMaterial({map:c,transparent:true,depthWrite:false}));
+  m.rotation.x=-Math.PI/2; m.rotation.z=rot; m.position.set(X(px),0.05,Z(py)); m.userData.label=true; scene.add(m);
 }
 
-/* ---------- peças ---------- */
-const std=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.5,metalness:.1,...o});
-const dark=std(0x23262d,{roughness:.6,metalness:.4});
-function box(w,h,d,m,x,y,z,parent=scene,shadow=true){ const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m); o.position.set(x,y,z); o.castShadow=shadow; o.receiveShadow=true; parent.add(o); return o; }
+/* ---------- chão: ruas e calçadas ---------- */
+const wetMap=(()=>{ const c=document.createElement('canvas'); c.width=c.height=1024; const x=c.getContext('2d');
+  x.fillStyle='#b8b8b8'; x.fillRect(0,0,1024,1024); let sd=21; const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  for(let i=0;i<46;i++){ const cx=r()*1024, cy=r()*1024, rw=40+r()*170, rh=22+r()*70; x.save(); x.translate(cx,cy); x.scale(rw/rh,1);
+    const g=x.createRadialGradient(0,0,0,0,0,rh); g.addColorStop(0,'rgba(8,8,8,.95)'); g.addColorStop(.65,'rgba(30,30,30,.7)'); g.addColorStop(1,'rgba(184,184,184,0)'); x.fillStyle=g; x.beginPath(); x.arc(0,0,rh,0,6.3); x.fill(); x.restore(); }
+  const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(2,14); return t; })();
+const asphalt = mat(0x3d3d41,{roughness:1,metalness:.3,roughnessMap:wetMap,envMapIntensity:1.5});
+const sidewalk = mat(0xa9a9a6);
+const dark = mat(0x23232a);
+box(-200,-300,840,1260,-0.5,0,mat(0x2a2a2e));                 // base geral
+box(188,-300,374,1260,0,0.02,asphalt);                         // Av. Lourenço Borges
+box(-200,192,188,236,0,0.02,asphalt);                          // Ana Clara Barros
+box(374,763,840,807,0,0.02,asphalt);                           // Primeiro de Maio
+// calçadas (+15 cm)
+for (const [a,b,c,d] of [[188,-300,227,192],[188,236,227,1260],[335,-300,374,348],[335,807,374,1260],
+  [-200,192,188,202],[-200,226,188,236],[374,763,840,773],[374,797,840,807]])
+  box(a,b,c,d,0,0.15,sidewalk);
+// calçada elevada em frente ao Dolce (+50 cm, com degrau)
+box(335,348,374,763,0,0.5,mat(0xb5b3ae));
+// faixa central tracejada
+for (let y=-290; y<1250; y+=26) box(279,y,283,y+14,0.02,0.03,mat(0xd9a81e),false);
 
-/* parede de pirâmides facetadas (como o revestimento 3D das referências) */
-function facets(w,h,cell,depth,palette,parent){
-  const nx=Math.round(w/cell), ny=Math.round(h/cell);
-  const geo=new THREE.ConeGeometry(cell*.7071,depth,4,1,false); geo.rotateY(Math.PI/4); geo.rotateX(Math.PI/2); geo.translate(0,0,depth/2);
-  const im=new THREE.InstancedMesh(geo,new THREE.MeshStandardMaterial({color:0xffffff,roughness:.3,metalness:.6,flatShading:true}),nx*ny);
-  const m=new THREE.Matrix4(), col=new THREE.Color(), a=new THREE.Color(), b=new THREE.Color(); let k=0, sd=3;
-  const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
-  for(let j=0;j<ny;j++) for(let i=0;i<nx;i++){
-    m.makeTranslation(-w/2+(i+.5)*cell,(j+.5)*cell,0); im.setMatrixAt(k,m);
-    a.set(palette[0]); b.set(palette[1]); col.copy(a).lerp(b,r()); im.setColorAt(k++,col);
+/* ---------- quadras vizinhas (casas e lojas) ---------- */
+const palette=[0x8c8a86,0xb7a99a,0x7c8590,0xc2b8a8,0x9a8f86,0xa5a9ad];
+function block(x0,y0,x1,y1,seed,sc=1){
+  let s=seed;const r=()=>(s=(s*9301+49297)%233280)/233280;
+  const w=60;
+  const horiz=(x1-x0)>(y1-y0);
+  for(let i=0;;i++){
+    const a=horiz? x0+i*w : y0+i*w; if(a>=(horiz?x1:y1)) break;
+    const b=Math.min(a+w,horiz?x1:y1);
+    const hh=(3.5+Math.floor(r()*3)*1.5+ (r()>.85?3:0))*sc;
+    const c=palette[Math.floor(r()*palette.length)];
+    if(horiz) box(a+1,y0,b-1,y1,0,hh,mat(c)); else box(x0,a+1,x1,b-1,0,hh,mat(c));
   }
-  const g=new THREE.Group(); g.add(im); const back=new THREE.Mesh(new THREE.PlaneGeometry(w,h),std(0x15171c)); back.position.set(0,h/2,-.01); g.add(back);
-  parent.add(g); return g;
 }
+block(-200,-300,188,192,1,.8);
+// escola do outro lado da avenida: muro azul com mural e prédios baixos
+block(-200,236,148,1260,2,.55);
+box(148,236,188,1260,0,0.9,mat(0x58b060)); box(148,236,188,1260,0.9,2.8,mat(0x2d86d6));
+// lote vazio de terra vermelha no canto sudeste, com muro baixo listrado
+box(374,807,840,1260,0,0.08,mat(0xa8552c,{roughness:1}));
+box(374,807,379,1260,0,2.4,mat(0xeeeeea)); box(373.5,807,379.5,1260,1.0,1.3,mat(0x1fb5a8),false); box(373.5,807,379.5,1260,1.3,1.5,mat(0x2a6fd0),false);
+box(374,807,840,812,0,2.4,mat(0xeeeeea));
+{const pile=new THREE.Mesh(new THREE.ConeGeometry(2.2,1.4,14),mat(0xb5612f)); pile.position.set(X(430),0.7,Z(850)); pile.castShadow=true; scene.add(pile);}
 
-/* painel de cristal facetado */
-function crystal(w,h,color,parent,seed=5){
-  const sx=Math.round(w/.55), sy=Math.round(h/.55);
-  const geo=new THREE.PlaneGeometry(w,h,sx,sy); const p=geo.attributes.position; let sd=seed; const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
-  for(let i=0;i<p.count;i++){ let x=p.getX(i), y=p.getY(i);
-    const edge=Math.abs(x)>w/2-.01||Math.abs(y)>h/2-.01;
-    if(!edge){ x+=(r()-.5)*.38; y+=(r()-.5)*.38; }
-    p.setXYZ(i,x,y,(Math.sin(x*1.3)*Math.cos(y*.9)*.35+(r()-.5)*.55)*(edge?.4:1)); }
-  geo.computeVertexNormals();
-  const o=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color,roughness:.22,metalness:.35,flatShading:true})); o.castShadow=true; o.receiveShadow=true; parent.add(o); return o;
+// lojas vizinhas ao norte do Dolce
+box(380,200,840,348,0,13,mat(0xe6dfd0));
+box(374,262,380,345,0.15,3.2,mat(0xc8b48a));                    // portões de enrolar da loja
+box(374,252,386,348,3.2,4.7,mat(0x0d8a5a));                     // faixa verde da loja Capricho
+box(380,-300,840,200,0,9,mat(0xd9d2c4));
+const capricho=label('Loja Capricho',{size:0.8,color:'#fff',bg:'#0d8a5a',w:420,h:96}); capricho.position.set(X(370),3.9,Z(300)); scene.add(capricho);
+
+section('dolce');
+/* ---------- Edifício Dolce ---------- */
+const wall = mat(0x8e909c);
+const glass = mat(0x4b6e96,{roughness:.1,metalness:.6,emissive:0x1d4fb0,emissiveIntensity:0});
+const bodyX0=380, FX=338;
+box(bodyX0,348,640,763,0,4.4,wall);                             // térreo cinza
+for (let y=600; y<760; y+=32) box(374,y+1,380,y+31,0.5,4.0,mat(0x8e9298,{metalness:.5,roughness:.5}));   // portões de enrolar
+box(374,500,380,590,0.5,4.0,mat(0x05060a,{metalness:.7,roughness:.15}));                                 // porta de vidro preta
+box(374,348,380,420,0.5,4.0,mat(0x2a3140,{metalness:.6,roughness:.2}));                                  // vitrine
+const sign=label('Dolce',{size:1.0,color:'#ffffff',w:360,h:128}); sign.position.set(X(372),2.6,Z(462)); scene.add(sign);   // letreiro na parede cinza
+// forro de madeira sob o balanço dos pavimentos superiores
+box(FX,348,380,763,4.3,4.7,mat(0xb7632a,{roughness:.6}));
+// pavimentos 1 e 2: fachada cinza, moldura preta e janelas escuras
+const fa=mat(0x8d8f9c), frame=mat(0x1b1c22,{metalness:.3,roughness:.5});
+box(FX,348,640,763,4.7,11.9,fa);
+box(FX-2,346,FX+3,765,4.5,5.1,frame); box(FX-2,346,FX+3,765,11.4,12.0,frame);
+box(FX-2,346,FX+3,352,4.5,12.0,frame); box(FX-2,759,FX+3,765,4.5,12.0,frame);
+for(const y0 of [5.6,8.9]) for(let y=362;y<740;y+=70) box(FX-0.8,y,FX,y+58,y0,y0+2.3,glass,false);
+// faixa com a logo repetida na beirada (calha) do balanço, de ponta a ponta
+function logoStrip(len,h){
+  const t=loader.load('logo-faixa.png'); t.colorSpace=THREE.SRGBColorSpace; t.wrapS=THREE.RepeatWrapping; t.anisotropy=8; t.repeat.set(len/(h*554/59),1);
+  return new THREE.Mesh(new THREE.PlaneGeometry(len,h),new THREE.MeshBasicMaterial({map:t,toneMapped:false}));
 }
+{ const f=logoStrip((765-346)*M,0.6); f.rotation.y=-Math.PI/2; f.position.set(X(FX-2)-0.02,4.8,Z(555.5)); scene.add(f);
+  const so=logoStrip((640-FX)*M,0.6); so.position.set(X((640+FX)/2),4.8,Z(765)+0.02); scene.add(so); }
+// face sul (Rua Primeiro de Maio): térreo em pedra com porta preta, janelas e a Tonton Espaço Kids
+box(380,763,640,764,0,4.4,mat(0xc9a77a,{roughness:1}));
+box(452,764,480,764.8,0,2.7,mat(0x0b0b0e,{metalness:.4,roughness:.4}));
+for(const y0 of [5.6,8.9]) for(let x=470;x<620;x+=52) box(x,763,x+40,763.8,y0,y0+2.3,glass,false);
+box(392,763,436,763.8,8.9,11.2,mat(0xf2b8cc,{emissive:0x6a2038,emissiveIntensity:.15}),false);
+{ const c=document.createElement('canvas'); c.width=640; c.height=300; const g=c.getContext('2d');
+  g.fillStyle='#ffe3ec'; g.fillRect(0,0,640,300);
+  const cols=['#e53935','#fb8c00','#fdd835','#43a047','#1e88e5','#8e24aa']; g.font='900 120px "Arial Black",Arial'; g.textBaseline='middle';
+  let x=40; 'TONTON'.split('').forEach((ch,i)=>{g.fillStyle=cols[i%6]; g.fillText(ch,x,110); x+=g.measureText(ch).width+2;});
+  g.fillStyle='#3a2f3d'; g.font='700 54px Bahnschrift, Arial'; g.fillText('ESPAÇO KIDS',140,230);
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8;
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(3.0,1.4),new THREE.MeshBasicMaterial({map:t})); m.position.set(X(414),9.7+0.0,Z(764)+0.05); scene.add(m); }
+// terraço do 3º pavimento: pergolado metálico com cobertura translúcida
+box(FX,348,640,763,11.9,12.0,frame);
+for(let y=350;y<765;y+=69) box(FX-1,y-1,FX+1,y+1,12.0,14.8,frame,false);
+box(FX-2,346,FX+2,765,14.8,15.1,frame); box(FX-2,346,640,350,14.8,15.1,frame); box(FX-2,761,640,765,14.8,15.1,frame);
+for(let y=350;y<765;y+=40) box(FX-2,y-1,640,y+1,15.1,15.3,frame,false);
+box(FX-2,346,640,765,15.3,15.35,mat(0x9fb4c8,{transparent:true,opacity:.4}),false);
+// banner com a logo na fachada
+let logoReady=false;
+const logoTex=loader.load(encodeURI('logo.png'),()=>{logoReady=true},undefined,()=>{logoReady=true}); logoTex.colorSpace=THREE.SRGBColorSpace; logoTex.anisotropy=8;
+function logoPanel(w,h,bg){
+  const g=new THREE.Group();
+  const back=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:bg}));
+  const lg=new THREE.Mesh(new THREE.PlaneGeometry(w*0.96,w*0.96*(1024/1774)*(1774/1774)*(h/(w*0.96*1024/1774))*0.0+h*0.96),new THREE.MeshBasicMaterial({map:logoTex,transparent:true}));
+  lg.scale.x=1; lg.material.map=logoTex;
+  lg.geometry=new THREE.PlaneGeometry(Math.min(w*0.96,h*0.96*1774/887),Math.min(h*0.96,w*0.96*887/1774));
+  lg.position.z=0.02; g.add(back,lg); return g;
+}
+const cell=document.createElement('canvas'); cell.width=cell.height=6; { const cg=cell.getContext('2d'); cg.fillStyle='rgba(0,0,0,.6)'; cg.fillRect(0,5,6,1); cg.fillRect(5,0,1,6); }
+function ledGrid(ctx,w,h){ctx.save();ctx.fillStyle=ctx.createPattern(cell,'repeat');ctx.fillRect(0,0,w,h);ctx.restore();}
 
-/* espaços de patrocínio */
+
+section('bares');
+/* ---------- bares (3) ---------- */
+for (const [i,y0] of [[1,704],[2,724],[3,744]]){
+  const h=y0+17;
+  box(337,y0,372,h,0.5,1.4,mat(0x0a2cff));                       // balcão
+  box(337,y0,372,h,2.6,2.8,mat(0x0a2cff));                       // cobertura
+  for(const [px,py] of [[338,y0+1],[371,y0+1],[338,h-1],[371,h-1]]) box(px-0.5,py-0.5,px+0.5,py+0.5,0.5,2.7,mat(0xdddddd),false);
+}
+const barL=label('BARES (3)',{size:0.6,color:'#fff',bg:'#0a2cff',w:360,h:96}); barL.position.set(X(322),3.6,Z(733)); scene.add(barL);
+
+section('palco');
+/* ---------- palco ---------- */
+const stageTop=0.5, dk=mat(0x15151b,{metalness:.5,roughness:.45}), tr=mat(0x9a9da4,{metalness:.8,roughness:.3});
+box(318,595,335,701,0,stageTop,mat(0xb5b3ae));   // só a puxada sobre a rua, na mesma altura e cor da calçada
+// telão de LED animado
+const scrC=document.createElement('canvas'); scrC.width=1024; scrC.height=384; const sg=scrC.getContext('2d');
+const scrTex=new THREE.CanvasTexture(scrC); scrTex.colorSpace=THREE.SRGBColorSpace; scrTex.anisotropy=8;
+function drawScreen(t){
+  const w=1024,h=384, hu=(t*32)%360;
+  const bg=sg.createLinearGradient(0,0,w,h);
+  bg.addColorStop(0,`hsl(${hu},80%,17%)`); bg.addColorStop(.5,`hsl(${(hu+80)%360},85%,27%)`); bg.addColorStop(1,`hsl(${(hu+200)%360},80%,15%)`);
+  sg.fillStyle=bg; sg.fillRect(0,0,w,h);
+  sg.save(); sg.translate(w/2,h/2); sg.rotate(t*.35); sg.globalAlpha=.2;
+  for(let i=0;i<14;i++){ sg.rotate(Math.PI*2/14); sg.fillStyle=i%2?'#ffd36a':'#ff4f9a'; sg.beginPath(); sg.moveTo(0,0); sg.lineTo(w,-34-Math.sin(t*2+i)*18); sg.lineTo(w,34+Math.sin(t*2+i)*18); sg.fill(); }
+  sg.restore();
+  for(let i=0;i<48;i++){ const bh=(.2+.8*Math.abs(Math.sin(t*3+i*.6)*Math.sin(t*1.7+i*.31)))*120; sg.fillStyle=`hsl(${(hu+i*6)%360},95%,58%)`; sg.fillRect(i*(w/48)+3,h-bh,w/48-6,bh); }
+  for(let i=0;i<40;i++){ const x=(i*137.5)%w, y=(i*61+t*90*(1+i%3))%h; sg.fillStyle=`rgba(255,255,255,${.35+.4*Math.sin(t*4+i)})`; sg.fillRect(x,y,4,4); }
+  const img=logoTex.image; if(logoReady&&img&&img.width){ const k=1+Math.sin(t*2.2)*.025, lh=h*1.02*k, lw=lh*img.width/img.height; sg.save(); sg.shadowColor='#ffcf5a'; sg.shadowBlur=26*(.6+.4*Math.sin(t*3)); sg.drawImage(img,(w-lw)/2,(h-lh)/2,lw,lh); sg.restore(); }
+  scrTex.needsUpdate=true;
+}
+const ledMat=new THREE.MeshBasicMaterial({map:scrTex,toneMapped:false});
+function ledPanel(w,h,px,py,rotY,cx=0){const g=new THREE.Group();
+  const fr=new THREE.Mesh(new THREE.BoxGeometry(0.2,h+0.3,w+0.3),dk); const sc=new THREE.Mesh(new THREE.PlaneGeometry(w,h),ledMat); sc.rotation.y=-Math.PI/2; sc.position.x=-0.11; g.add(fr,sc);
+  g.position.set(X(px),stageTop+0.25+h/2+0.45,Z(py)); g.rotation.y=rotY; scene.add(g);}
+ledPanel(6.6,2.7,371,648,0);                                   // telão principal
+const sideTex=ledMat; ledPanel(1.1,2.7,371,607,0.25); ledPanel(1.1,2.7,371,689,-0.25);   // torres laterais
+const palcoLabel=label('PALCO',{size:0.9,color:'#111',bg:'#ffffff',w:300,h:100}); palcoLabel.position.set(X(325),5.4,Z(648)); scene.add(palcoLabel);
+
+/* ---------- moving heads ---------- */
+section('moving');
+function trussZ(px,pyc,lenPx,y0,d=.32){
+  const L=lenPx*M, r=.028, n=Math.round(L/d), g=new THREE.Group(), hh=d/2; g.position.set(X(px),y0,Z(pyc));
+  for(const [dy,dx] of [[hh,hh],[hh,-hh],[-hh,hh],[-hh,-hh]]){const c=new THREE.Mesh(new THREE.CylinderGeometry(r,r,L,6),tr); c.rotation.x=Math.PI/2; c.position.set(dx,dy,0); g.add(c);}
+  const seg=L/n, dl=Math.hypot(seg,d);
+  for(let k=0;k<n;k++) for(const dx of [hh,-hh]){const c=new THREE.Mesh(new THREE.CylinderGeometry(r*.7,r*.7,dl,5),tr); c.rotation.x=Math.PI/2+Math.atan2(d,seg)*(k%2?1:-1); c.position.set(dx,0,-L/2+seg*(k+.5)); g.add(c);}
+  scene.add(g);
+}
+trussZ(347,648,106,4.15);       // treliça de iluminação pendurada no forro, junto ao telão
+const heads=[];
+function movingHead(px,py,baseY,color,{pole=0,tiltBase=.95,spd=.7,fan=0,hang=false}={}){
+  const g=new THREE.Group(); g.position.set(X(px),baseY,Z(py)); if(hang) g.rotation.z=Math.PI; scene.add(g);
+  if(pole){const pl2=new THREE.Mesh(new THREE.CylinderGeometry(.045,.07,pole,8),dk); pl2.position.y=pole/2; pl2.castShadow=true; g.add(pl2);
+    const ft=new THREE.Mesh(new THREE.CylinderGeometry(.28,.3,.06,14),dk); ft.position.y=.03; g.add(ft);}
+  const yoke=new THREE.Group(); yoke.position.y=pole+.12; g.add(yoke);
+  for(const sx of [-.17,.17]){const arm=new THREE.Mesh(new THREE.BoxGeometry(.05,.36,.07),dk); arm.position.set(sx,.2,0); yoke.add(arm);}
+  const base=new THREE.Mesh(new THREE.CylinderGeometry(.14,.17,.14,12),dk); base.position.y=.04; yoke.add(base);
+  const tilt=new THREE.Group(); tilt.position.y=.28; yoke.add(tilt);
+  const body=new THREE.Mesh(new THREE.CylinderGeometry(.11,.14,.34,14),mat(0x24242c,{metalness:.4})); body.position.y=.14; tilt.add(body);
+  const lens=new THREE.Mesh(new THREE.CircleGeometry(.1,16),new THREE.MeshBasicMaterial({color,toneMapped:false})); lens.rotation.x=-Math.PI/2; lens.position.y=.315; tilt.add(lens);
+  const bg=new THREE.CylinderGeometry(.04,1.05,19,32,1,true); bg.translate(0,9.7,0);
+  const beam=new THREE.Mesh(bg,new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,
+    uniforms:{c:{value:new THREE.Color(color)},o:{value:.2}},
+    vertexShader:'varying vec2 vUv;varying vec3 vN;varying vec3 vV;void main(){vUv=uv;vN=normalize(normalMatrix*normal);vec4 mv=modelViewMatrix*vec4(position,1.);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}',
+    fragmentShader:'uniform vec3 c;uniform float o;varying vec2 vUv;varying vec3 vN;varying vec3 vV;void main(){float a=pow(vUv.y,1.4);float e=pow(abs(dot(normalize(vN),normalize(vV))),1.8);gl_FragColor=vec4(c*(.5+e),a*e*o);}'}));
+  tilt.add(beam);
+  const gl=document.createElement('canvas'); gl.width=gl.height=64; { const x=gl.getContext('2d'), g=x.createRadialGradient(32,32,0,32,32,32); g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(.25,'rgba(255,255,255,.55)'); g.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=g; x.fillRect(0,0,64,64); }
+  const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(gl),color,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,fog:false})); glow.scale.set(1.1,1.1,1); glow.position.y=.36; tilt.add(glow);
+  heads.push({yoke,tilt,beam,lens,glow,fan,hue0:heads.length/6,ph:Math.random()*6.28,spd:spd*(.8+Math.random()*.5),tiltBase});
+}
+const hc=[0xe9b949,0xff3c78,0x4678ff,0xffffff,0xe9b949,0xff3c78];
+// penduradas no forro do balanço do prédio, junto ao telão
+[608,624,640,656,672,688].forEach((y,i)=>movingHead(347,y,3.98,hc[i%hc.length],{hang:true,tiltBase:-(.75+(i%3)*.15),spd:.85,fan:(i-2.5)*.2}));
+
+section('grades');
+/* ---------- grades de contenção ---------- */
+const gm=mat(0xffb000,{metalness:.4,roughness:.5}), gd=mat(0x2a2a2a);
+function grade(x0,y0,x1,y1){
+  const len=Math.hypot(x1-x0,y1-y0)*M, n=Math.max(1,Math.round(len/2.4)), dx=(x1-x0)/n, dy=(y1-y0)/n;
+  for(let i=0;i<n;i++){
+    const ax=x0+dx*i, ay=y0+dy*i, bx=ax+dx, by=ay+dy;
+    const cx=(ax+bx)/2, cy=(ay+by)/2, ang=Math.atan2(by-ay,bx-ax);
+    const g=new THREE.Group();
+    const L=len/n*0.96;
+    const top=new THREE.Mesh(new THREE.BoxGeometry(L,0.06,0.06),gm), bot=top.clone(); top.position.y=1.15; bot.position.y=0.15;
+    g.add(top,bot);
+    for(let k=0;k<=8;k++){const v=new THREE.Mesh(new THREE.BoxGeometry(0.035,1.0,0.035),gm); v.position.set(-L/2+L*k/8,0.65,0); g.add(v);}
+    for(const sx of [-L/2,L/2]){const f=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.12,0.5),gd); f.position.set(sx,0.06,0); g.add(f);}
+    g.position.set(X(cx),0.0,Z(cy)); g.rotation.y=-ang; g.traverse(o=>{if(o.isMesh)o.castShadow=true});
+    scene.add(g);
+  }
+}
+grade(188,343,374,343);          // norte, fecha a avenida
+grade(188,763,255,763); grade(310,763,374,763);   // sul, com a entrada no meio
+grade(374,343,374,500); grade(374,590,374,595); grade(374,701,374,763);   // junto ao Dolce
+// área da arena (faixa translúcida)
+{const a=new THREE.Mesh(new THREE.PlaneGeometry(186*M,420*M),new THREE.MeshBasicMaterial({color:0xffb000,transparent:true,opacity:.13,depthWrite:false}));
+ a.rotation.x=-Math.PI/2; a.position.set(X(281),0.06,Z(553)); scene.add(a);}
+flatLabel('ARENA DA FOLIA',250,553,-Math.PI/2,1.8,'#ffd34d');
+
+section('entrada');
+/* ---------- entrada ---------- */
+const gold=new THREE.MeshBasicMaterial({color:0xe9b949,toneMapped:false}), blk=mat(0x141418,{roughness:.5,metalness:.3});
+const arrowShape=new THREE.Shape(); arrowShape.moveTo(-0.5,0);arrowShape.lineTo(0.5,0);arrowShape.lineTo(0.5,1.6);arrowShape.lineTo(1.1,1.6);arrowShape.lineTo(0,2.8);arrowShape.lineTo(-1.1,1.6);arrowShape.lineTo(-0.5,1.6);
+const arrow=new THREE.Mesh(new THREE.ShapeGeometry(arrowShape),new THREE.MeshBasicMaterial({color:0x18a558,side:THREE.DoubleSide}));
+arrow.rotation.x=-Math.PI/2; arrow.position.set(X(282),0.07,Z(800)); scene.add(arrow);
+// portal artístico: pilares pretos com frisos de LED dourado, viga, painel com a logo
+for(const px of [252,309]){
+  box(px,759,px+4,767,0,4.5,blk); box(px-0.8,758.2,px+4.8,767.8,0,0.35,mat(0x2a2a32));
+  box(px+0.2,767.1,px+0.9,767.6,0.4,4.4,gold,false); box(px+3.1,767.1,px+3.8,767.6,0.4,4.4,gold,false);
+  const fin=new THREE.Mesh(new THREE.SphereGeometry(.28,16,12),gold); fin.position.set(X(px+2),4.85,Z(763)); scene.add(fin);
+}
+box(250,759,315,767,4.2,4.75,blk); box(250,767,315,767.7,4.25,4.7,gold,false); box(250,758.3,315,759,4.25,4.7,gold,false);
+const arch=new THREE.Mesh(new THREE.TorusGeometry(2.0,.09,10,40,Math.PI),gold); arch.position.set(X(282),4.3,Z(767.8)); scene.add(arch);
+// treliça com LED 2x1 m (arte animada)
+function truss(px0,px1,py,y0,d=.32){
+  const L=(px1-px0)*M, cx=X((px0+px1)/2), cz=Z(py), r=.028, n=Math.round(L/d);
+  const rm=tr, hh=d/2;
+  for(const [dy,dz] of [[hh,hh],[hh,-hh],[-hh,hh],[-hh,-hh]]){const c=new THREE.Mesh(new THREE.CylinderGeometry(r,r,L,6),rm); c.rotation.z=Math.PI/2; c.position.set(cx,y0+dy,cz+dz); scene.add(c);}
+  const seg=L/n, dl=Math.hypot(seg,d);
+  for(let k=0;k<n;k++) for(const dz of [hh,-hh]){const c=new THREE.Mesh(new THREE.CylinderGeometry(r*.7,r*.7,dl,5),rm); c.rotation.z=Math.PI/2+Math.atan2(d,seg)*(k%2?1:-1); c.position.set(cx-L/2+seg*(k+.5),y0,cz+dz); scene.add(c);}
+}
+truss(248,316,763,5.1);
+const gateC=document.createElement('canvas'); gateC.width=1024; gateC.height=512; const gg=gateC.getContext('2d');
+const gateTex=new THREE.CanvasTexture(gateC); gateTex.colorSpace=THREE.SRGBColorSpace; gateTex.anisotropy=8;
+function drawGate(t){
+  const w=1024,h=512; const gb=gg.createLinearGradient(0,0,w,h); gb.addColorStop(0,'#2a0b3a'); gb.addColorStop(1,'#5a0f2a'); gg.fillStyle=gb; gg.fillRect(0,0,w,h);
+  const x=((t*260)%1600)-300, g=gg.createLinearGradient(x,0,x+320,0); g.addColorStop(0,'rgba(233,185,73,0)'); g.addColorStop(.5,'rgba(255,214,120,.55)'); g.addColorStop(1,'rgba(233,185,73,0)'); gg.fillStyle=g; gg.fillRect(0,0,w,h);
+  const img=logoTex.image; if(logoReady&&img&&img.width){ const k=1+Math.sin(t*2.2)*.02, lh=h*.96*k, lw=lh*img.width/img.height; gg.drawImage(img,(w-lw)/2,(h-lh)/2,lw,lh); }
+  gg.strokeStyle='#e9b949'; gg.lineWidth=10; gg.strokeRect(5,5,w-10,h-10);
+  gateTex.needsUpdate=true;
+}
+{ const gm2=new THREE.MeshBasicMaterial({map:gateTex,toneMapped:false}), fr=new THREE.Mesh(new THREE.BoxGeometry(2.14,1.14,.12),dk);
+  fr.position.set(X(282),5.1+.16+.6,Z(763)); scene.add(fr);
+  for(const sgn of [1,-1]){ const pn=new THREE.Mesh(new THREE.PlaneGeometry(2,1),gm2); pn.position.set(X(282),5.1+.16+.6,Z(763)+sgn*.07); if(sgn<0)pn.rotation.y=Math.PI; scene.add(pn); }
+  for(const dx of [-.8,.8]){ const c=new THREE.Mesh(new THREE.BoxGeometry(.08,.2,.14),dk); c.position.set(X(282)+dx,5.1+.2,Z(763)); scene.add(c); } }
+const ent=label('ENTRADA',{size:0.62,color:'#111',bg:'#e9b949',w:360,h:100}); ent.position.set(X(282),3.7,Z(763)+0.4); scene.add(ent);
+
+/* ---------- arte: logo no chão e bandeirinhas ---------- */
+section('arte');
+{ const d=new THREE.Mesh(new THREE.PlaneGeometry(9.2,4.6),new THREE.MeshBasicMaterial({map:logoTex,transparent:true,depthWrite:false,toneMapped:false}));
+  d.rotation.x=-Math.PI/2; d.position.set(X(281),0.075,Z(690)); scene.add(d); }
+
+
+section('carreta');
+/* ---------- carretinha de som (fim da arena, perto da Capricho) ---------- */
+const trailerCells=[];
+{
+  const g=new THREE.Group(); g.position.set(X(300),0,Z(395)); scene.add(g);
+  const blk2=mat(0x101014,{roughness:.6,metalness:.3}), trw=mat(0x0c0c0e);
+  const add=(geo,m,x,y,z)=>{const o=new THREE.Mesh(geo,m); o.position.set(x,y,z); o.castShadow=true; g.add(o); return o;};
+  add(new THREE.BoxGeometry(2.4,.22,4.2),blk2,0,.62,-.3);                 // chassi
+  add(new THREE.BoxGeometry(2.4,.06,4.2),mat(0x2a2a30),0,.76,-.3);         // piso
+  add(new THREE.BoxGeometry(.12,.12,1.1),blk2,0,.62,-3.0);                 // cabeçalho (engate)
+  for(const sx of [-1.25,1.25]){ const w=add(new THREE.CylinderGeometry(.4,.4,.24,20),trw,sx,.4,-.5); w.rotation.z=Math.PI/2; }
+  add(new THREE.BoxGeometry(2.4,2.6,.9),blk2,0,.79+1.3,1.35);               // corpo do paredão
+  const fz=1.81;
+  const hc2=document.createElement('canvas'); hc2.width=hc2.height=128; { const x=hc2.getContext('2d');
+    const poly=(pts,c)=>{x.fillStyle=c;x.beginPath();x.moveTo(...pts[0]);pts.slice(1).forEach(q=>x.lineTo(...q));x.closePath();x.fill()};
+    poly([[0,0],[128,0],[100,28],[28,28]],'#ffffff'); poly([[0,0],[28,28],[28,100],[0,128]],'#b9b9b9'); poly([[128,0],[128,128],[100,100],[100,28]],'#9a9a9a'); poly([[0,128],[28,100],[100,100],[128,128]],'#6e6e6e');
+    x.fillStyle='#1b1b1b'; x.fillRect(28,28,72,72); x.fillStyle='#050505'; x.beginPath(); x.arc(64,66,26,0,6.3); x.fill(); x.strokeStyle='#777'; x.lineWidth=3; x.beginPath(); x.arc(64,66,26,0,6.3); x.stroke(); }
+  const hornTex=new THREE.CanvasTexture(hc2); hornTex.colorSpace=THREE.SRGBColorSpace; hornTex.anisotropy=8;
+  const cell=(w,h,x,y,hue)=>{ const m=new THREE.MeshBasicMaterial({color:0xff2020,map:hornTex,toneMapped:false}); const o=new THREE.Mesh(new THREE.PlaneGeometry(w,h),m); o.position.set(x,y,fz); g.add(o); trailerCells.push({m,h:hue}); };
+  let k=0;
+  for(const y of [1.78,2.43,3.08]) for(const x of [-.9,-.4,.4,.9]) cell(.46,.6,x,y,(k++)*.071);
+  for(let i=0;i<6;i++) cell(.22,.36,0,1.62+i*.29,i*.09);
+  for(const x of [-.8,0,.8]) cell(.72,.5,x,1.12,(k++)*.071);
+  const led=new THREE.MeshBasicMaterial({color:0x7af3ff,toneMapped:false});
+  for(const x of [-1.19,1.19]){ const l=new THREE.Mesh(new THREE.PlaneGeometry(.04,2.6),led); l.position.set(x,.79+1.3,fz+.003); g.add(l); }
+  { const l=new THREE.Mesh(new THREE.PlaneGeometry(2.4,.04),led); l.position.set(0,3.37,fz+.003); g.add(l); }
+  add(new THREE.BoxGeometry(.32,3.0,.55),blk2,-1.55,.79+1.5,1.45);          // torre lateral
+  for(let i=0;i<14;i++){ const d=new THREE.Mesh(new THREE.CircleGeometry(.04,8),new THREE.MeshBasicMaterial({color:i%3?0x39ff6a:0xffffff,toneMapped:false})); d.position.set(-1.55,1.0+i*.19,1.73); g.add(d); }
+  // laterais com arte, calotas, para-lamas, lanternas, macaco e engate
+  { const c=document.createElement('canvas'); c.width=256; c.height=512; const x=c.getContext('2d');
+    x.fillStyle='#0d0d11'; x.fillRect(0,0,256,512);
+    const bands=[['#ff7a1a',0],['#ff2f7a',70],['#26d0ff',140]]; bands.forEach(([col,o])=>{x.fillStyle=col; x.beginPath(); x.moveTo(0,330+o*.3); x.lineTo(256,200+o*.3); x.lineTo(256,240+o*.3); x.lineTo(0,370+o*.3); x.fill();});
+    x.fillStyle='#fff'; x.save(); x.translate(128,110); x.rotate(-Math.PI/2); x.textAlign='center'; x.font='italic 900 74px Bahnschrift, Arial'; x.fillText('SOM',0,26); x.restore();
+    x.fillStyle='#e9b949'; x.font='700 28px Bahnschrift, Arial'; x.textAlign='center'; x.fillText('BLOCO DO DOLCE',128,470);
+    const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8;
+    for(const sx of [-1,1]){ const pn=new THREE.Mesh(new THREE.PlaneGeometry(.9,2.6),new THREE.MeshBasicMaterial({map:t})); pn.position.set(sx*1.205,.79+1.3,1.35); pn.rotation.y=sx*Math.PI/2; g.add(pn); } }
+  const orange=new THREE.MeshBasicMaterial({color:0xff7a1a,toneMapped:false});
+  for(const sx of [-1.2,1.2]){ const o=new THREE.Mesh(new THREE.BoxGeometry(.06,2.6,.04),orange); o.position.set(sx,.79+1.3,1.82); g.add(o); }
+  add(new THREE.BoxGeometry(2.5,.08,1.0),mat(0x1a1a20),0,3.43,1.35);                     // tampo do paredão
+  add(new THREE.BoxGeometry(2.4,.46,.9),mat(0x17171c),0,.99,1.35).position.y=.95;        // saia inferior
+  for(const sx of [-1.25,1.25]){ add(new THREE.BoxGeometry(.34,.1,1.1),mat(0x15151a),sx,.86,-.5);       // para-lamas
+    add(new THREE.CylinderGeometry(.2,.2,.26,16),mat(0xb5b8bd,{metalness:.8,roughness:.3}),sx,.4,-.5).rotation.z=Math.PI/2; }  // calota
+  for(const sx of [-.9,.9]) add(new THREE.BoxGeometry(.3,.12,.05),new THREE.MeshBasicMaterial({color:0xff1a1a,toneMapped:false}),sx,.66,-2.42);   // lanternas
+  add(new THREE.BoxGeometry(.4,.14,.02),mat(0xf3f3f3),0,.62,-2.42);                      // placa
+  add(new THREE.CylinderGeometry(.04,.04,.6,8),mat(0x888b90,{metalness:.8}),0,.32,-2.7); // macaco
+  add(new THREE.BoxGeometry(.22,.16,.2),blk2,0,.62,-3.55);                               // acoplamento
+  add(new THREE.BoxGeometry(.26,2.6,.5),blk2,1.55,.79+1.3,1.45);                         // torre lateral direita
+  for(let i=0;i<12;i++){ const d=new THREE.Mesh(new THREE.CircleGeometry(.035,8),new THREE.MeshBasicMaterial({color:i%2?0xffffff:0xff7a1a,toneMapped:false})); d.position.set(1.55,1.0+i*.2,1.71); g.add(d); }
+  // mesa do DJ com toalha preta
+  add(new THREE.BoxGeometry(1.5,.95,.7),mat(0x0b0b0e),1.9,.475,2.2);
+  { const c=document.createElement('canvas'); c.width=512; c.height=300; const x=c.getContext('2d'); x.fillStyle='#0b0b0e'; x.fillRect(0,0,512,300);
+    x.fillStyle='#fff'; x.textAlign='center'; x.font='italic 800 64px Bahnschrift, Arial'; x.fillText('O SOM',256,100); x.fillText('DAS MELHORES',256,170); x.font='600 34px Bahnschrift, Arial'; x.fillStyle='#e9b949'; x.fillText('BLOCO DO DOLCE',256,240);
+    const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; const p2=new THREE.Mesh(new THREE.PlaneGeometry(1.46,.9),new THREE.MeshBasicMaterial({map:t})); p2.position.set(1.9,.5,2.56); g.add(p2); }
+  const lbl=label('Carretinha de som',{size:.6,color:'#111',bg:'#e9b949',w:420,h:96}); lbl.position.set(X(300),5.0,Z(395)+1.4); scene.add(lbl);
+}
+section('wc');
+/* ---------- banheiros químicos (4) ---------- */
+for(const x of [432,464,496,528]){
+  box(x,767,x+17,784,0.1,2.3,mat(0x12b5a6));
+  box(x-0.5,766.5,x+17.5,784.5,2.3,2.4,mat(0xffffff));
+}
+const wcl=label('4 banheiros químicos',{size:0.7,color:'#fff',bg:'#12b5a6',w:480,h:100}); wcl.position.set(X(496),3.5,Z(776)); scene.add(wcl);
+
+section('estac');
+/* ---------- estacionamento ---------- */
+box(227,868,335,960,0.02,0.04,mat(0x4a4a50),false);
+for(const y of [880,900,920,940,960]){ box(227,y-0.4,269,y+0.4,0.04,0.05,mat(0xffffff),false); box(293,y-0.4,335,y+0.4,0.04,0.05,mat(0xffffff),false); }
+const carColors=[0xd9d9d9,0x2a3a5a,0xa42a2a,0x333333,0xc8c8c8,0x4a6a52,0x7a1f1f,0x1f2a3a];
+const wheelM=mat(0x0c0c0e), glassM=mat(0x1d2430,{roughness:.2}), lampM=new THREE.MeshBasicMaterial({color:0xfff2c0});
+function car(px,py,col,dir){            // dir=1: frente para leste, -1: para oeste
+  const g=new THREE.Group(); g.position.set(X(px),0,Z(py));
+  const body=new THREE.Mesh(new THREE.BoxGeometry(2.6,.62,1.25),mat(col,{roughness:.4,metalness:.3})); body.position.y=.55; g.add(body);
+  const cab=new THREE.Mesh(new THREE.BoxGeometry(1.45,.5,1.12),glassM); cab.position.set(-.1*dir,1.1,0); g.add(cab);
+  const roof=new THREE.Mesh(new THREE.BoxGeometry(1.4,.06,1.1),mat(col,{roughness:.4,metalness:.3})); roof.position.set(-.1*dir,1.36,0); g.add(roof);
+  for(const [wx,wz] of [[.85,.62],[.85,-.62],[-.85,.62],[-.85,-.62]]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.27,.27,.2,14),wheelM); w.rotation.x=Math.PI/2; w.position.set(wx,.27,wz); g.add(w);}
+  for(const wz of [.45,-.45]){const l=new THREE.Mesh(new THREE.BoxGeometry(.05,.12,.28),lampM); l.position.set(1.31*dir,.62,wz); g.add(l);}
+  g.traverse(o=>{if(o.isMesh)o.castShadow=true}); scene.add(g);
+}
+function moto(px,py,col,dir){
+  const g=new THREE.Group(); g.position.set(X(px),0,Z(py));
+  const fr=new THREE.Mesh(new THREE.BoxGeometry(1.0,.18,.14),mat(0x222226)); fr.position.y=.5; g.add(fr);
+  const tank=new THREE.Mesh(new THREE.BoxGeometry(.45,.24,.3),mat(col)); tank.position.set(.2*dir,.72,0); g.add(tank);
+  const seat=new THREE.Mesh(new THREE.BoxGeometry(.55,.1,.26),mat(0x111114)); seat.position.set(-.3*dir,.7,0); g.add(seat);
+  for(const wx of [.72,-.72]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.1,14),wheelM); w.rotation.x=Math.PI/2; w.position.set(wx,.3,0); g.add(w);}
+  const bar=new THREE.Mesh(new THREE.BoxGeometry(.06,.06,.7),mat(0x222226)); bar.position.set(.55*dir,1.0,0); g.add(bar);
+  const lamp=new THREE.Mesh(new THREE.BoxGeometry(.08,.14,.14),lampM); lamp.position.set(.7*dir,.92,0); g.add(lamp);
+  g.traverse(o=>{if(o.isMesh)o.castShadow=true}); scene.add(g);
+}
+const mcol=[0xc62828,0x1565c0,0x212121,0xf9a825,0x2e7d32,0xe0e0e0];
+// coluna oeste (frente para leste = 1) e coluna leste (frente para oeste = -1)
+[[890,'c'],[910,'c'],[930,'m'],[950,'m']].forEach(([y,k],i)=>{ if(k==='c') car(248,y,carColors[i*2%8],1); else for(let j=0;j<3;j++) moto(248,y-5+j*5,mcol[(i+j)%6],1); });
+[[890,'m'],[910,'c'],[930,'c'],[950,'c']].forEach(([y,k],i)=>{ if(k==='c') car(314,y,carColors[(i*3+1)%8],-1); else for(let j=0;j<3;j++) moto(314,y-5+j*5,mcol[(i+j+2)%6],-1); });
+const pk=label('ESTACIONAMENTO',{size:0.9,color:'#fff',bg:'#1d5fd6',w:480,h:100}); pk.position.set(X(281),6.0,Z(878)); scene.add(pk);
+
+section('patro');
+/* ====================== ESPAÇOS DE PATROCÍNIO ====================== */
+const CONTATO={whatsapp:'', email:''};   // whatsapp: só números com DDI, ex. 5591999999999
+const TIERS={
+  ouro:{name:'Cota Ouro',c:'#f4c542',txt:'Torre de marca de 7,6 m na entrada norte da arena, revestida com o mesmo acabamento facetado do bloco. Fica no fundo das fotos de quem está no meio da folia.'},
+  prata:{name:'Cota Prata',c:'#cfd8e3',txt:'Painel na frente do bar, na calçada do Dolce. Quem pega bebida passa o tempo todo de frente para a sua marca.'},
+  bronze:{name:'Cota Bronze',c:'#e08a4a',txt:'Banner na grade de contenção, voltado para dentro da arena. Aparece em toda a volta da folia.'}
+};
+const WHERE={ouro:'Torre de marca',prata:'Frente do bar',bronze:'Banner da grade'};
 const slots=[];
 function slotTexture(w,h,tier){
   const cw=Math.round(w*240), ch=Math.round(h*240), c=document.createElement('canvas'); c.width=cw; c.height=ch; const x=c.getContext('2d'), col=TIERS[tier].c;
   const g=x.createLinearGradient(0,0,cw,ch); g.addColorStop(0,'#10131a'); g.addColorStop(1,'#1b2230'); x.fillStyle=g; x.fillRect(0,0,cw,ch);
-  x.strokeStyle=col; x.lineWidth=Math.max(4,cw*.012); x.strokeRect(x.lineWidth*1.6,x.lineWidth*1.6,cw-x.lineWidth*3.2,ch-x.lineWidth*3.2);
-  x.fillStyle=col; x.textAlign='center'; x.textBaseline='middle';
-  const u=Math.min(cw,ch*1.8);
-  x.globalAlpha=.9; x.font=`700 ${u*.07}px Bahnschrift, Arial`; x.fillText(TIERS[tier].name.toUpperCase(),cw/2,ch*.3);
-  x.globalAlpha=1; x.fillStyle='#fff'; x.font=`800 ${u*.13}px Bahnschrift, Arial`;
-  if(w>h*1.4){ x.font=`800 ${u*.105}px Bahnschrift, Arial`; x.fillText('SUA MARCA AQUI',cw/2,ch*.56); } else { x.fillText('SUA',cw/2,ch*.5); x.fillText('MARCA',cw/2,ch*.5+u*.15); x.fillText('AQUI',cw/2,ch*.5+u*.30); }
-  x.fillStyle=col; x.globalAlpha=.6; x.fillRect(cw*.3,ch*.82,cw*.4,Math.max(3,ch*.012));
-  const t=new THREE.CanvasTexture(x.canvas); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8; return t;
+  const lw=Math.max(4,Math.min(cw,ch)*.035); x.strokeStyle=col; x.lineWidth=lw; x.strokeRect(lw*1.6,lw*1.6,cw-lw*3.2,ch-lw*3.2);
+  x.textAlign='center'; x.textBaseline='middle'; const u=Math.min(cw,ch*2.4);
+  x.fillStyle=col; x.globalAlpha=.9; x.font=`700 ${u*.075}px Bahnschrift, Arial`; x.fillText(TIERS[tier].name.toUpperCase(),cw/2,ch*.27); x.globalAlpha=1;
+  x.fillStyle='#fff'; x.font=`800 ${u*.11}px Bahnschrift, Arial`;
+  if(w>h*1.5){ x.fillText('SUA MARCA AQUI',cw/2,ch*.62); } else { x.fillText('SUA',cw/2,ch*.5); x.fillText('MARCA',cw/2,ch*.5+u*.13); x.fillText('AQUI',cw/2,ch*.5+u*.26); }
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8; return t;
 }
-function slot(w,h,tier,x,y,z,parent=scene){
+function slot(w,h,tier,px,py,pz,ry,parent=scene){
   const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:slotTexture(w,h,tier),toneMapped:false}));
-  m.position.set(x,y,z); m.userData={tier}; parent.add(m); slots.push(m); return m;
+  m.position.set(px,py,pz); m.rotation.y=ry; m.userData.tier=tier; parent.add(m); slots.push(m); return m;
+}
+/* parede de pirâmides facetadas */
+function facets(w,h,cell,depth,palette){
+  const nx=Math.round(w/cell), ny=Math.round(h/cell);
+  const geo=new THREE.ConeGeometry(cell*.7071,depth,4,1,false); geo.rotateY(Math.PI/4); geo.rotateX(Math.PI/2); geo.translate(0,0,depth/2);
+  const im=new THREE.InstancedMesh(geo,new THREE.MeshStandardMaterial({color:0xffffff,roughness:.3,metalness:.6,flatShading:true}),nx*ny);
+  const m4=new THREE.Matrix4(), col=new THREE.Color(), a=new THREE.Color(palette[0]), b=new THREE.Color(palette[1]); let k=0, sd=3;
+  const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  for(let j=0;j<ny;j++) for(let i=0;i<nx;i++){ m4.makeTranslation(-w/2+(i+.5)*cell,(j+.5)*cell,0); im.setMatrixAt(k,m4); col.copy(a).lerp(b,r()); im.setColorAt(k++,col); }
+  const g=new THREE.Group(); g.add(im); const back=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({color:0x15171c})); back.position.set(0,h/2,-.01); g.add(back); return g;
+}
+/* painel de cristal facetado */
+function crystal(w,h,color,seed=5){
+  const geo=new THREE.PlaneGeometry(w,h,Math.round(w/.4),Math.round(h/.4)); const p=geo.attributes.position; let sd=seed; const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  for(let i=0;i<p.count;i++){ let x=p.getX(i), y=p.getY(i); const edge=Math.abs(x)>w/2-.01||Math.abs(y)>h/2-.01;
+    if(!edge){ x+=(r()-.5)*.26; y+=(r()-.5)*.26; }
+    p.setXYZ(i,x,y,(Math.sin(x*1.5)*Math.cos(y*.9)*.22+(r()-.5)*.4)*(edge?.4:1)); }
+  geo.computeVertexNormals();
+  const o=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color,roughness:.22,metalness:.35,flatShading:true})); o.castShadow=true; return o;
+}
+const frameDk=mat(0x1d2027,{metalness:.5,roughness:.5}), goldM=mat(0xe9b949,{metalness:.7,roughness:.3});
+/* torres Ouro (entrada norte da arena) */
+function sponsorTower(px,py,y0){
+  const g=new THREE.Group(); g.position.set(X(px),y0,Z(py)); scene.add(g);
+  const W=1.9, H=7.6;
+  const core=new THREE.Mesh(new THREE.BoxGeometry(W,H,W),frameDk); core.position.y=H/2; core.castShadow=true; g.add(core);
+  [[0,0,W/2],[Math.PI,0,-W/2],[Math.PI/2,W/2,0],[-Math.PI/2,-W/2,0]].forEach(([ry,x,z])=>{ const f=facets(W-.24,H-.2,.32,.16,[0x3f8fd6,0xa6dbff]); f.rotation.y=ry; f.position.set(x,.1,z); g.add(f); });
+  for(const [x,z] of [[-1,-1],[1,-1],[-1,1],[1,1]]){ const p=new THREE.Mesh(new THREE.BoxGeometry(.16,H,.16),frameDk); p.position.set(x*W/2,H/2,z*W/2); g.add(p); }
+  const cap=new THREE.Mesh(new THREE.BoxGeometry(W+.3,.3,W+.3),frameDk); cap.position.y=H+.15; g.add(cap);
+  const gl=new THREE.Mesh(new THREE.BoxGeometry(W+.1,.14,W+.1),goldM); gl.position.y=H+.37; g.add(gl);
+  slot(1.4,1.9,'ouro',0,4.5,W/2+.2,0,g);
+  const lg=new THREE.Mesh(new THREE.PlaneGeometry(1.5,.75),new THREE.MeshBasicMaterial({map:logoTex,toneMapped:false})); lg.position.set(0,6.7,W/2+.2); g.add(lg);
+  g.traverse(o=>{ if(o.isMesh&&!o.userData.tier) o.castShadow=o.geometry.type!=='PlaneGeometry'; });
+}
+sponsorTower(206,325,.15); sponsorTower(356,325,.15);
+/* Prata: frente dos bares */
+for(const y0 of [704,724,744]) slot(1.1,.78,'prata',X(336.6),2.0,Z(y0+8.5),-Math.PI/2);
+/* Bronze: banners nas grades, voltados para dentro da arena */
+for(const px of [243.8,281,318.2]) slot(2.2,.8,'bronze',X(px),.65,Z(343)+.06,0);                 // grade norte
+for(const px of [205.6,238.3,326,358]) slot(2.2,.8,'bronze',X(px),.65,Z(763)-.06,Math.PI);         // grade sul
+slot(2.2,.8,'bronze',X(374)-.06,.65,Z(421.4),-Math.PI/2);                                        // divisa do Dolce
+/* barbatanas de cristal ladeando o portal de entrada */
+for(const [px,sg] of [[238,-1],[326,1]]){
+  const f=new THREE.Group(); f.position.set(X(px),2.7,Z(765)); f.rotation.y=sg*.0; scene.add(f);
+  const c=crystal(1.7,5.4,0x58c0ff,sg>0?9:21); c.rotation.z=sg*.1; f.add(c);
+  const pu=new THREE.Mesh(new THREE.PlaneGeometry(1.3,4.6),new THREE.MeshStandardMaterial({color:0x7d21d0,roughness:.35,metalness:.4,side:THREE.DoubleSide})); pu.position.set(sg*.9,-.3,-.3); pu.rotation.z=sg*.28; pu.castShadow=true; f.add(pu);
 }
 
-/* ---------- logo ---------- */
-const logoImg=new Image(); logoImg.src='logo.png';
-const logoTex=new THREE.Texture(logoImg); logoTex.colorSpace=THREE.SRGBColorSpace; logoTex.anisotropy=8; logoImg.onload=()=>{logoTex.needsUpdate=true};
-
-/* ---------- torre central ---------- */
-const tower=new THREE.Group(); scene.add(tower);
-{
-  const H=14, W=3;
-  box(W,H,W,dark,0,H/2,0,tower);
-  const pal=[0x3f8fd6,0x9fd6ff];
-  [[0,W/2,0],[Math.PI,-W/2,0],[Math.PI/2,0,W/2],[-Math.PI/2,0,-W/2]].forEach(([ry,a,b],i)=>{
-    const g=facets(W-.3,H-.3,.5,.24,pal,tower);
-    if(i<2){ g.rotation.y=ry; g.position.set(0,.15,i===0?W/2:-W/2); }
-    else { g.rotation.y=ry; g.position.set(i===2?W/2:-W/2,.15,0); }
-  });
-  for(const [x,z] of [[-1,-1],[1,-1],[-1,1],[1,1]]) box(.28,H,.28,dark,x*W/2,H/2,z*W/2,tower);
-  box(W+.5,.5,W+.5,dark,0,H+.25,0,tower);
-  box(W+.2,.3,W+.2,std(0xe9b949,{metalness:.7,roughness:.3}),0,H+.65,0,tower);
-  // placa com a logo
-  const plate=new THREE.Group(); plate.position.set(0,11.2,W/2+.34); tower.add(plate);
-  box(2.5,2.2,.18,std(0x0b0b0e,{roughness:.4}),0,0,0,plate);
-  const lg=new THREE.Mesh(new THREE.PlaneGeometry(2.3,2.3*887/1774),new THREE.MeshBasicMaterial({map:logoTex,toneMapped:false})); lg.position.z=.1; plate.add(lg);
-  const edge=new THREE.MeshBasicMaterial({color:0xe9b949,toneMapped:false});
-  for(const [w,h,x,y] of [[2.5,.05,0,1.1],[2.5,.05,0,-1.1],[.05,2.2,-1.25,0],[.05,2.2,1.25,0]]){ const e=new THREE.Mesh(new THREE.PlaneGeometry(w,h),edge); e.position.set(x,y,.1); plate.add(e); }
+section('base');
+/* ---------- postes, árvore, nomes de rua ---------- */
+function pole(px,py,h=9){
+  const p=new THREE.Mesh(new THREE.CylinderGeometry(0.14,0.18,h,10),mat(0x8a8a86)); p.position.set(X(px),h/2,Z(py)); p.castShadow=true; scene.add(p);
+  const a=new THREE.Mesh(new THREE.BoxGeometry(0.1,0.1,2.2),mat(0x6a5a46)); a.position.set(X(px),h-0.8,Z(py)); scene.add(a);
+  const a2=a.clone(); a2.position.y=h-1.8; scene.add(a2);
 }
-
-/* ---------- alas do pavilhão ---------- */
-const leds=[];
-function wing(sign){   // sign = -1 esquerda, +1 direita
-  const g=new THREE.Group(); scene.add(g);
-  const cx=sign*9.5, W=12, H=5.2, D=6, zf=2.5;
-  box(W,H,D,std(0x4b1a73,{roughness:.5}),cx,H/2,zf-D/2,g);
-  const fa=facets(W-.2,H-.2,.42,.17,[0x7a22c8,0xd23fe0],g); fa.position.set(cx,.1,zf);
-  box(W+.4,.35,D+.5,std(0x8b34d6,{roughness:.35,metalness:.4}),cx,H+.17,zf-D/2+.1,g);     // fascia superior
-  // faixa de LED na platibanda
-  const led=new THREE.Mesh(new THREE.BoxGeometry(W+.45,.1,.1),new THREE.MeshBasicMaterial({color:0xff9a2e,toneMapped:false})); led.position.set(cx,H-.1,zf+.62); g.add(led); leds.push(led);
-  // entrada de vidro
-  const dx=sign*7.2;
-  const glass=new THREE.Mesh(new THREE.PlaneGeometry(4.6,3.1),new THREE.MeshStandardMaterial({color:0x1b4a5a,roughness:.1,metalness:.6,emissive:0xffa24a,emissiveIntensity:.28,transparent:true,opacity:.88}));
-  glass.position.set(dx,1.6,zf+.4); g.add(glass);
-  for(let i=-2;i<=2;i++) box(.05,3.1,.05,dark,dx+i*1.15,1.6,zf+.42,g,false);
-  // letreiro (Cota Ouro)
-  const sg=new THREE.Group(); sg.position.set(dx,4.15,zf+.55); g.add(sg);
-  box(6.2,1.95,.55,std(0x2c7fa8,{roughness:.25,metalness:.5}),0,0,0,sg);
-  slot(5.6,1.5,'ouro',0,0,.29,sg);
-  // pilares inclinados da entrada
-  for(const s of [-1,1]){ const p=box(.34,3.4,.34,std(0x3a86b5,{roughness:.3,metalness:.5}),dx+s*2.55,1.7,zf+.55,g); p.rotation.z=-s*.1; }
-  // barbatana de cristal (ponta externa)
-  const fin=new THREE.Group(); fin.position.set(sign*15.9,4.6,zf-1.1); fin.rotation.y=sign*-.28; g.add(fin);
-  const c1=crystal(5.6,9.2,0x58c0ff,fin,sign>0?9:21); c1.rotation.z=sign*.12;
-  const pur=new THREE.Mesh(new THREE.PlaneGeometry(4.2,8),new THREE.MeshStandardMaterial({color:0x7d21d0,roughness:.35,metalness:.4,side:THREE.DoubleSide})); pur.position.set(-sign*3.7,-.4,-.4); pur.rotation.z=sign*.5; pur.castShadow=true; fin.add(pur);
-  return g;
+pole(370,336); pole(370,900);
+function tree(px,py){
+  const t=new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.25,3,8),mat(0x5a4330)); t.position.set(X(px),1.5,Z(py)); t.castShadow=true; scene.add(t);
+  const c=new THREE.Mesh(new THREE.SphereGeometry(2.2,16,12),mat(0x2f7d3a)); c.position.set(X(px),4.6,Z(py)); c.castShadow=true; scene.add(c);
 }
-wing(-1); wing(1);
-// fundo do pavilhão (volume baixo atrás da torre)
-box(20,4.2,5,std(0x7a22c8,{roughness:.5}),0,2.1,-1.6);
-{ const f=facets(19.6,4.1,.42,.16,[0x7a22c8,0xd23fe0],scene); f.position.set(0,.05,.95); }
+tree(118,300); tree(110,620); tree(120,860); tree(112,1060);
+flatLabel('AV. LOURENÇO BORGES',281,90,-Math.PI/2,1.6,'#e8e8e8');
+flatLabel('AV. LOURENÇO BORGES',281,1090,-Math.PI/2,1.6,'#e8e8e8');
+flatLabel('R. ANA CLARA BARROS',60,214,0,1.4,'#e8e8e8');
+flatLabel('R. PRIMEIRO DE MAIO',560,785,0,1.2,'#e8e8e8');
 
-/* ---------- praça: totens Prata ---------- */
-for(const x of [-17.5,-14,14,17.5]){
-  const g=new THREE.Group(); g.position.set(x,0,13.5); scene.add(g);
-  box(.7,.3,.5,dark,0,.15,0,g);
-  box(.16,4.1,.16,dark,0,2.2,-.08,g);
-  box(1.6,3.45,.2,std(0x1f7f9e,{roughness:.35,metalness:.4}),0,2.4,-.1,g);
-  box(1.7,.16,.3,std(0xff8a1f,{roughness:.35}),0,4.2,-.05,g);
-  slot(1.36,3.2,'prata',0,2.4,.02,g);
-}
+section('end');
 
-/* ---------- muro de marcas: Bronze ---------- */
-{
-  const g=new THREE.Group(); g.position.set(0,0,13); scene.add(g);
-  box(25,2.7,.5,std(0x1f7f9e,{roughness:.4,metalness:.3}),0,1.35,0,g);
-  box(25.4,.22,.8,std(0xff8a1f,{roughness:.35}),0,2.8,0,g);
-  box(25.4,.18,.7,dark,0,.09,0,g);
-  for(let i=0;i<8;i++) slot(2.5,1.75,'bronze',-10.5+i*3,1.4,.27,g);
-}
-
-/* ---------- postes ---------- */
-function lamp(x,z,face){
-  const g=new THREE.Group(); g.position.set(x,0,z); g.rotation.y=face; scene.add(g);
-  const m=std(0xb7bcc4,{metalness:.7,roughness:.35});
-  box(.16,8.5,.16,m,0,4.25,0,g); const arm=box(2.2,.1,.1,m,1.0,8.4,0,g); arm.rotation.z=.08;
-  const head=new THREE.Mesh(new THREE.BoxGeometry(.9,.12,.38),new THREE.MeshBasicMaterial({color:0xfff2cf,toneMapped:false})); head.position.set(2.05,8.25,0); g.add(head);
-}
-lamp(-21,9,.2); lamp(21,9,Math.PI-.2); lamp(-23,-6,.3); lamp(23,-6,Math.PI-.3);
-
-/* ---------- árvores ---------- */
-function tree(x,z,s,leaf){
-  const g=new THREE.Group(); g.position.set(x,0,z); g.scale.setScalar(s); scene.add(g);
-  box(.5,4.5,.5,std(0x5b4636,{roughness:.9}),0,2.2,0,g);
-  let sd=Math.round(x*7+z*13+99); const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
-  for(let i=0;i<7;i++){ const b=new THREE.Mesh(new THREE.IcosahedronGeometry(1.6+r()*1.3,1),new THREE.MeshStandardMaterial({color:new THREE.Color(leaf[i%leaf.length]).offsetHSL(0,0,(r()-.5)*.08),roughness:.8,flatShading:true}));
-    b.position.set((r()-.5)*4,5.4+r()*3.4,(r()-.5)*4); b.castShadow=true; g.add(b); }
-}
-tree(-27,-1,1.5,[0xd9a43d,0xc98a2c,0x9aa83a]); tree(-33,8,1.3,[0xd9a43d,0xe4b955]); tree(-24,-12,1.6,[0x4c8a3c,0x6a9a3a]);
-tree(27,-1,1.5,[0xd9a43d,0xc98a2c,0x9aa83a]); tree(33,8,1.3,[0xd9a43d,0xe4b955]); tree(24,-12,1.6,[0x4c8a3c,0x6a9a3a]);
-
-/* ====== câmera, vistas e cartão ====== */
-const VIEWS={
-  geral:[[0,8,44],[0,4.8,4]],
-  torre:[[9,8.5,15],[0,8.5,0]],
-  ouro:[[0,6,30],[0,4,2.5]],
-  prata:[[2,4.2,38],[0,2.6,12]],
-  bronze:[[0,2.3,23],[0,1.5,13]]
+/* ---------- câmeras ---------- */
+const views={
+  aerea:[[X(-60),52,Z(1180)],[X(330),0,Z(520)]],
+  rua:  [[X(290),1.8,Z(840)],[X(335),2.2,Z(450)]],
+  palco:[[X(250),2.4,Z(560)],[X(350),3.4,Z(648)]],
+  entrada:[[X(282),2.2,Z(880)],[X(282),4.4,Z(700)]],
+  wc:[[X(430),5,Z(860)],[X(496),1,Z(775)]],
+  carreta:[[X(290),2.6,Z(480)],[X(300),1.9,Z(395)]],
+  ouro:[[X(281),4.3,Z(575)],[X(281),4,Z(343)]],
+  prata:[[X(236),2.6,Z(690)],[X(352),1.7,Z(733)]],
+  bronze:[[X(281),2.6,Z(640)],[X(281),1,Z(763)]],
 };
-let fly=null;
-function go(name,instant){
-  const [p,t]=VIEWS[name]; document.querySelectorAll('#dock button').forEach(b=>b.classList.toggle('on',b.dataset.v===name));
-  document.querySelectorAll('.tier').forEach(b=>b.classList.toggle('on',b.dataset.t===name));
-  if(instant||shot){ camera.position.set(...p); controls.target.set(...t); return; }
-  fly={t0:performance.now(),d:1200,p0:camera.position.clone(),t0v:controls.target.clone(),p1:new THREE.Vector3(...p),t1:new THREE.Vector3(...t)};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let tween=null;
+function fly(p1,t1,ms=1400){
+  const p0=camera.position.clone(), t0=controls.target.clone();
+  if(reduce){camera.position.copy(p1);controls.target.copy(t1);return;}
+  tween={s:performance.now(),ms,p0,t0,p1,t1};
 }
-function openCard(tier){
-  const T=TIERS[tier], card=$('#card'); card.style.setProperty('--c',T.c);
-  card.querySelector('small').textContent=T.name; card.querySelector('h3').textContent={ouro:'Letreiro da fachada',prata:'Totem da praça',bronze:'Placa do muro de marcas'}[tier];
-  card.querySelector('p').textContent=T.txt; card.classList.add('show');
-  const a=$('#cta'); const msg=encodeURIComponent('Olá! Tenho interesse na '+T.name+' do Bloco do Dolce 2027.');
+const dockBtns=[...document.querySelectorAll('#dock [data-v], #tiers [data-v]')];
+function setActive(k){dockBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===k)))}
+function go(k,instant){
+  const [p,t]=views[k]; setActive(k);
+  const p1=new THREE.Vector3(...p), t1=new THREE.Vector3(...t);
+  if(instant){camera.position.copy(p1);controls.target.copy(t1);return;}
+  fly(p1,t1);
+}
+dockBtns.forEach(b=>b.onclick=()=>{go(b.dataset.v);hideHint()});
+go(views[location.hash.slice(1)]?location.hash.slice(1):'aerea',true);
+controls.addEventListener('start',()=>{setActive(null);tween=null;hideHint()});
+
+if(innerWidth<720)document.getElementById('layers').open=false;
+/* ---------- camadas ---------- */
+const LAY={patro:true,carreta:true,grades:true,estac:true,wc:true,moving:true,arte:true,labels:true};
+function applyLayers(){
+  for(const o of scene.children){
+    const L=o.userData.layer, lab=o.userData.label;
+    if(L===undefined&&!lab) continue;
+    o.visible=(L===undefined||LAY[L]!==false)&&(!lab||LAY.labels);
+  }
+}
+document.querySelectorAll('#layers input').forEach(i=>i.onchange=()=>{LAY[i.dataset.l]=i.checked;applyLayers()});
+
+/* ---------- noite ---------- */
+const hemi=scene.children.find(o=>o.isHemisphereLight);
+const nightLights=[[371,648,5.5,0xff9a3c,70],[281,450,6,0xffd9a0,26],[281,580,6,0xffd9a0,26],[281,700,6,0xffd9a0,26]].map(([x,y,h,c,i])=>{
+  const l=new THREE.PointLight(c,0,32,1.6); l.position.set(X(x),h,Z(y)); l.userData.max=i; scene.add(l); return l;
+});
+const skyDay=new THREE.Color(0x8fc3f0), skyNight=new THREE.Color(0x070a1c);
+let night=0, nightTarget=0;
+const bNight=document.getElementById('bNight');
+bNight.onclick=()=>{nightTarget=nightTarget?0:1;bNight.setAttribute('aria-pressed',String(!!nightTarget));hideHint()};
+function applyNight(k){
+  scene.background.lerpColors(skyDay,skyNight,k); skyDome.material.color.setScalar(1-.93*k); scene.fog.color.copy(scene.background);
+  hemi.intensity=1.0-0.78*k; sun.intensity=2.2-2.0*k; sun.color.set(k>.5?0x9db4ff:0xfff1d6);
+  glass.emissiveIntensity=1.1*k; nightLights.forEach(l=>l.intensity=l.userData.max*k);
+}
+
+/* ---------- foco ao clicar + cartão de informação ---------- */
+const INFO={
+  patro:['Espaços de patrocínio','Torres, painéis e banners para marcas. Clique em uma placa "SUA MARCA AQUI" para ver a cota.'],
+  dolce:['Dolce','Térreo cinza com porta de vidro preta e portões de enrolar, dois pavimentos de janelas com moldura preta e terraço com pergolado no alto. O balanço tem forro de madeira sobre a calçada elevada.'],
+  bares:['Bares (3)','Três bares compactos na calçada do Dolce, na parte de baixo, logo depois do palco e perto da entrada.'],
+  palco:['Palco com telão','Montado na própria calçada, na mesma altura dela, com uma puxada até a rua para continuar no mesmo nível. Fica em frente aos portões do Dolce. Telão de LED animado com a logo do Carnaval 2027, e torres laterais de LED.'],
+  moving:['Moving heads','Seis luzes móveis presas numa treliça de iluminação pendurada no forro do balanço do prédio, junto ao telão, varrendo a arena. No modo noite o feixe fica bem mais forte.'],
+  arte:['Arte no chão','Logo do bloco pintada no chão da arena, perto da entrada.'],
+  grades:['Grades de contenção','Fecham a Av. Lourenço Borges ao norte e ao sul e acompanham a divisa do Dolce. Aberturas: entrada (sul), porta do Dolce e frente do palco.'],
+  carreta:['Carretinha de som','Carreta com paredão de caixas, torre central de agudos e luzes RGB, no fim da arena, perto da Loja Capricho. A mesa do DJ fica ao lado.'],
+  entrada:['Entrada','Portal com a arte do bloco, numa treliça com LED de 2x1 m. É a única entrada da arena, no lado sul, alinhada ao fim do prédio do Dolce e perto do estacionamento.'],
+  wc:['Banheiros químicos (4)','Em fila na lateral da Primeiro de Maio. A rua fica aberta para passagem.'],
+  estac:['Estacionamento','Ao sul, afastado da grade e da entrada, na própria Av. Lourenço Borges.'],
+};
+const card=document.getElementById('card'), cardH=card.querySelector('h2'), cardP=card.querySelector('p');
+function showCard(k){cardH.textContent=INFO[k][0];cardP.textContent=INFO[k][1];card.classList.add('on')}
+function hideCard(){card.classList.remove('on')}
+card.querySelector('.x').onclick=hideCard;
+const ray=new THREE.Raycaster(), ptr=new THREE.Vector2(); let down=null;
+renderer.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+renderer.domElement.addEventListener('pointerup',e=>{
+  if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5) return;
+  ptr.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1); ray.setFromCamera(ptr,camera);
+  const isVis=o=>{while(o){if(!o.visible)return false;o=o.parent}return true};
+  const sh=ray.intersectObjects(slots.filter(isVis),false)[0]; if(sh){openSlot(sh.object.userData.tier);return}
+  const targets=scene.children.filter(o=>o.visible&&INFO[o.userData.layer]&&!o.userData.label);
+  const hit=ray.intersectObjects(targets,true)[0];
+  if(!hit){hideCard();return}
+  let o=hit.object; while(o.parent&&o.parent!==scene) o=o.parent;
+  const k=o.userData.layer; showCard(k); focusLayer(k);
+});
+function openSlot(tier){
+  const T=TIERS[tier]; cardH.textContent=T.name+' · '+WHERE[tier]; cardP.textContent=T.txt; card.classList.add('on');
+  let a=document.getElementById('cta'); if(!a){ a=document.createElement('a'); a.id='cta'; a.target='_blank'; a.rel='noopener'; a.textContent='Quero este espaço'; card.appendChild(a); }
+  const msg=encodeURIComponent('Olá! Tenho interesse na '+T.name+' do Bloco do Dolce 2027.');
   if(CONTATO.whatsapp){ a.href='https://wa.me/'+CONTATO.whatsapp+'?text='+msg; a.hidden=false; }
   else if(CONTATO.email){ a.href='mailto:'+CONTATO.email+'?subject='+encodeURIComponent('Patrocínio '+T.name)+'&body='+msg; a.hidden=false; }
   else a.hidden=true;
 }
-$('#card .x').onclick=()=>$('#card').classList.remove('show');
-document.querySelectorAll('#dock button').forEach(b=>b.onclick=()=>go(b.dataset.v));
-document.querySelectorAll('.tier').forEach(b=>b.onclick=()=>{go(b.dataset.t); openCard(b.dataset.t);});
-addEventListener('keydown',e=>{const n=['geral','torre','ouro','prata','bronze'][+e.key-1]; if(n) go(n); if(e.key==='Escape') $('#card').classList.remove('show');});
+let hoverSlot=null;
+renderer.domElement.addEventListener('pointermove',e=>{
+  if(e.buttons) return; ptr.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1); ray.setFromCamera(ptr,camera);
+  const h=ray.intersectObjects(slots.filter(o=>{while(o){if(!o.visible)return false;o=o.parent}return true}),false)[0], o=h&&h.object;
+  if(o!==hoverSlot){ if(hoverSlot){hoverSlot.material.color.setScalar(1);hoverSlot.scale.setScalar(1)} hoverSlot=o; if(o){o.material.color.setScalar(1.35);o.scale.setScalar(1.05)} renderer.domElement.style.cursor=o?'pointer':'grab'; }
+});
+function focusLayer(k){
+  const box3=new THREE.Box3();
+  for(const o of scene.children) if(o.userData.layer===k&&!o.userData.label) box3.expandByObject(o);
+  const c=box3.getCenter(new THREE.Vector3()), sz=box3.getSize(new THREE.Vector3());
+  const dist=Math.min(Math.max(Math.max(sz.x,sz.z)*1.1,sz.y*1.6,14),46);
+  const dir=camera.position.clone().sub(controls.target).normalize(); dir.y=Math.max(dir.y,0.28); dir.normalize();
+  setActive(null); fly(c.clone().addScaledVector(dir,dist),c.setY(Math.max(c.y*0.6,1.5)));
+}
 
-/* hover e clique nos espaços */
-const ray=new THREE.Raycaster(), ptr=new THREE.Vector2(); let hover=null, down=null;
-function pick(e){ const r=renderer.domElement.getBoundingClientRect(); ptr.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1); ray.setFromCamera(ptr,camera); const h=ray.intersectObjects(slots,false)[0]; return h&&h.object; }
-renderer.domElement.addEventListener('pointermove',e=>{ if(e.buttons) return; const o=pick(e); if(o!==hover){ if(hover){hover.material.color.setScalar(1); hover.scale.setScalar(1);} hover=o; if(o){o.material.color.setScalar(1.35); o.scale.setScalar(1.04);} renderer.domElement.style.cursor=o?'pointer':'grab'; }});
-renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]; fly=null;});
-renderer.domElement.addEventListener('pointerup',e=>{ if(!down) return; const moved=Math.hypot(e.clientX-down[0],e.clientY-down[1])>5; down=null; if(moved) return; const o=pick(e); if(o) openCard(o.userData.tier); });
+/* ---------- girar, teclado, dica ---------- */
+const bSpin=document.getElementById('bSpin');
+bSpin.onclick=()=>{controls.autoRotate=!controls.autoRotate;controls.autoRotateSpeed=.8;bSpin.setAttribute('aria-pressed',String(controls.autoRotate))};
+const hint=document.getElementById('hint'); let hintOn=true;
+function hideHint(){if(hintOn){hintOn=false;hint.classList.add('off')}}
+setTimeout(hideHint,9000);
+addEventListener('keydown',e=>{
+  if(e.target.matches('input')||e.ctrlKey||e.metaKey||e.altKey) return;
+  const k=e.key.toLowerCase(), names=['aerea','rua','palco','entrada','wc'];
+  if(k>='1'&&k<='5'){go(names[+k-1]);hideHint()}
+  else if(k==='n') bNight.click(); else if(k==='g') bSpin.click(); else if(k==='escape') hideCard();
+});
 
 /* ---------- loop ---------- */
-function resize(){ const w=innerWidth,h=innerHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.fov=w<h?60:42; camera.updateProjectionMatrix(); }
-addEventListener('resize',resize); resize();
-go('geral',true);
-const hv=location.hash.slice(1); if(VIEWS[hv]) go(hv,true);
-if(shot){ document.getElementById('load').style.display='none'; $('#hint').style.display='none'; }
-
-let frames=0; const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-renderer.setAnimationLoop(t=>{
-  if(fly){ const k=Math.min(1,(performance.now()-fly.t0)/fly.d), e=ease(k); camera.position.lerpVectors(fly.p0,fly.p1,e); controls.target.lerpVectors(fly.t0v,fly.t1,e); if(k>=1) fly=null; }
-  const hue=(t*.00004)%1; leds.forEach((l,i)=>l.material.color.setHSL(.08+.75*Math.abs(Math.sin(t*.0004+i)),.95,.58));
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+if(location.search.includes('night')){night=nightTarget=1;applyNight(1)}
+const loadEl=document.getElementById('load'); let frames=0; if(location.search.includes('shot')) loadEl.style.display='none';
+const tmp=new THREE.Vector3(), hcol=new THREE.Color();
+const ccol=new THREE.Color();
+(function loop(){
+  requestAnimationFrame(loop);
+  if(tween){const k=Math.min(1,(performance.now()-tween.s)/tween.ms), e=1-Math.pow(1-k,4);
+    camera.position.lerpVectors(tween.p0,tween.p1,e); controls.target.lerpVectors(tween.t0,tween.t1,e); if(k>=1)tween=null;}
+  if(night!==nightTarget){night+=Math.sign(nightTarget-night)*Math.min(Math.abs(nightTarget-night),0.03); applyNight(night)}
+  for(const o of scene.children) if(o.isSprite&&o.visible){
+    const d=o.getWorldPosition(tmp).distanceTo(camera.position), f=THREE.MathUtils.clamp(d/26,0.45,1.5), b=o.userData.base;
+    o.scale.set(b*o.userData.asp*f,b*f,1);
+  }
+  const tt=performance.now()/1000; if(frames%3===0) drawScreen(tt); if(frames%4===0) drawGate(tt);
+  for(const h of heads){ h.yoke.rotation.y=h.fan+Math.sin(tt*h.spd+h.ph)*.75; h.tilt.rotation.z=h.tiltBase+Math.sin(tt*h.spd*1.3+h.ph*2)*.3;
+    hcol.setHSL((tt*.05+h.hue0)%1,.9,.62); h.beam.material.uniforms.c.value.copy(hcol); h.beam.material.uniforms.o.value=.22+.9*night; h.lens.material.color.copy(hcol); h.glow.material.color.copy(hcol); }
+  for(const c of trailerCells){ ccol.setHSL((tt*.1+c.h)%1,.95,.52); c.m.color.copy(ccol); }
   controls.update(); renderer.render(scene,camera);
-  if(++frames===3){ const l=$('#load'); l.style.opacity=0; setTimeout(()=>l.remove(),800); setTimeout(()=>{$('#hint').style.opacity=0},6000); }
-});
+  if(++frames===3&&logoReady) loadEl.classList.add('off');
+  else if(frames>240) loadEl.classList.add('off');
+})();
+window.__go=go;
 </script>
 </body>
 </html>
