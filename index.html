@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Patrocinadores · Bloco do Dolce Carnaval 2027</title>
+<meta name="description" content="Vitrine 3D dos espaços de patrocínio do Bloco do Dolce, Carnaval 2027: cotas Ouro, Prata e Bronze.">
+<style>
+:root{--gold:#e9b949;--ink:#0b0d12;--glass:rgba(12,14,20,.78);--line:rgba(233,185,73,.28);--tx:#f3efe6;--mut:#a9a699}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#0b0d12;color:var(--tx);font-family:Bahnschrift,"Segoe UI",system-ui,sans-serif;overflow:hidden}
+canvas{display:block;position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+.panel{position:fixed;background:var(--glass);border:1px solid var(--line);border-radius:14px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#brand{top:16px;left:16px;display:flex;gap:14px;align-items:center;padding:10px 18px 10px 12px}
+#brand img{height:42px;display:block}
+#brand b{display:block;font-size:17px;letter-spacing:.02em}
+#brand span{font-size:12px;color:var(--mut)}
+#tiers{top:16px;right:16px;width:290px;padding:6px}
+#tiers h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding:10px 12px 6px;font-weight:600}
+.tier{display:grid;grid-template-columns:14px 1fr auto;gap:2px 12px;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:11px 12px;border-radius:10px;cursor:pointer;align-items:center}
+.tier:hover,.tier.on{background:rgba(255,255,255,.07)}
+.tier i{grid-row:1/3;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 28%,transparent)}
+.tier strong{font-size:15px}
+.tier em{font-style:normal;font-size:12px;color:var(--mut);grid-column:2}
+.tier u{text-decoration:none;font-size:20px;font-weight:700;color:var(--c);grid-row:1/3;grid-column:3}
+#note{font-size:11px;color:var(--mut);padding:8px 12px 10px;line-height:1.4}
+#dock{bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:6px}
+#dock button{background:none;border:0;color:var(--mut);font:inherit;font-size:12px;padding:9px 16px;border-radius:9px;cursor:pointer;min-width:74px}
+#dock button:hover{color:var(--tx);background:rgba(255,255,255,.06)}
+#dock button.on{background:var(--gold);color:#1a1405;font-weight:700}
+#card{left:16px;bottom:16px;width:min(340px,calc(100vw - 32px));padding:16px 18px 18px;display:none}
+#card.show{display:block}
+#card small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--c,var(--gold));font-weight:700}
+#card h3{font-size:20px;margin:4px 0 8px}
+#card p{font-size:13.5px;line-height:1.5;color:#d6d2c6}
+#card .x{position:absolute;top:8px;right:10px;background:none;border:0;color:var(--mut);font-size:20px;cursor:pointer;line-height:1}
+#cta{display:inline-block;margin-top:14px;background:var(--gold);color:#1a1405;font-weight:700;font-size:13px;padding:10px 16px;border-radius:9px;text-decoration:none}
+#credit{right:16px;bottom:16px;padding:8px 14px;font-size:12px;color:var(--mut)}
+#credit b{color:var(--tx)}
+#hint{position:fixed;top:78px;left:50%;transform:translateX(-50%);font-size:12px;color:#fff;opacity:.8;background:rgba(0,0,0,.35);padding:6px 14px;border-radius:99px;pointer-events:none;transition:opacity .6s}
+#load{position:fixed;inset:0;background:#0b0d12;display:grid;place-items:center;z-index:9;transition:opacity .7s}
+#load img{width:200px;animation:p 1.6s ease-in-out infinite}
+@keyframes p{50%{opacity:.45}}
+@media(max-width:900px){#tiers{top:auto;bottom:84px;right:16px;left:16px;width:auto;display:grid;grid-template-columns:repeat(3,1fr)}#tiers h2,#note{display:none}.tier{grid-template-columns:1fr;justify-items:center;text-align:center;padding:8px 4px}.tier i{display:none}.tier u{grid-row:auto;grid-column:1;font-size:16px}.tier em{display:none}#credit{display:none}#dock button{min-width:0;padding:9px 10px}#card{bottom:150px}}
+@media(max-width:560px){#brand img{height:32px}#brand span{display:none}#hint{display:none}}
+</style>
+</head>
+<body>
+<div id="load"><img src="logo.png" alt="Bloco do Dolce"></div>
+<canvas id="c"></canvas>
+
+<div id="brand" class="panel"><img src="logo.png" alt="Dolce"><div><b>Vitrine de patrocinadores</b><span>Bloco do Dolce · Carnaval 2027</span></div></div>
+
+<aside id="tiers" class="panel">
+  <h2>Cotas de patrocínio</h2>
+  <button class="tier" data-t="ouro" style="--c:#f4c542"><i></i><strong>Ouro</strong><u>2</u><em>Letreiro na fachada do pavilhão</em></button>
+  <button class="tier" data-t="prata" style="--c:#cfd8e3"><i></i><strong>Prata</strong><u>4</u><em>Totens verticais na praça</em></button>
+  <button class="tier" data-t="bronze" style="--c:#e08a4a"><i></i><strong>Bronze</strong><u>8</u><em>Muro de marcas da entrada</em></button>
+  <p id="note">Proposta de cotas. Valores e benefícios sob consulta com a organização do bloco.</p>
+</aside>
+
+<div id="card" class="panel"><button class="x" aria-label="Fechar">×</button><small></small><h3></h3><p></p><a id="cta" hidden target="_blank" rel="noopener">Quero este espaço</a></div>
+
+<nav id="dock" class="panel">
+  <button data-v="geral" class="on">Visão geral</button>
+  <button data-v="torre">Torre</button>
+  <button data-v="ouro">Ouro</button>
+  <button data-v="prata">Prata</button>
+  <button data-v="bronze">Bronze</button>
+</nav>
+<div id="credit" class="panel">Desenvolvido por <b>Marques Lab</b></div>
+<div id="hint">Arraste para girar · role para aproximar · clique nos espaços</div>
+
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from './lib/OrbitControls.js';
+import {Reflector} from './lib/Reflector.js';
+
+/* ====== CONTATO (preencha para mostrar o botão "Quero este espaço") ====== */
+const CONTATO={whatsapp:'', email:''};   // whatsapp: só números com DDI, ex. 5591999999999
+
+const TIERS={
+  ouro:{name:'Cota Ouro',c:'#f4c542',txt:'Letreiro de fachada, acima das duas entradas do pavilhão. É a maior marca da arena e aparece em todas as fotos e vídeos de quem entra.'},
+  prata:{name:'Cota Prata',c:'#cfd8e3',txt:'Totem vertical de 3 m na praça de entrada, no caminho do público, entre a rua e o pavilhão.'},
+  bronze:{name:'Cota Bronze',c:'#e08a4a',txt:'Placa no muro de marcas, na frente do pavilhão. É o fundo clássico das fotos do bloco.'}
+};
+
+const $=s=>document.querySelector(s);
+const shot=location.search.includes('shot');
+const renderer=new THREE.WebGLRenderer({canvas:$('#c'),antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();
+scene.fog=new THREE.Fog(0x9cc9d8,70,230);
+const camera=new THREE.PerspectiveCamera(42,1,.1,600);
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true; controls.dampingFactor=.07; controls.maxPolarAngle=Math.PI*.495; controls.minDistance=4; controls.maxDistance=70;
+
+/* ---------- céu ---------- */
+function skyTexture(){
+  const c=document.createElement('canvas'); c.width=2048; c.height=1024; const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,0,1024);
+  g.addColorStop(0,'#15628e'); g.addColorStop(.32,'#2f86ae'); g.addColorStop(.47,'#8fc6d9'); g.addColorStop(.5,'#f4d6a8'); g.addColorStop(.56,'#9a8a78'); g.addColorStop(1,'#3a3a40');
+  x.fillStyle=g; x.fillRect(0,0,2048,1024);
+  let s=7; const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  for(let i=0;i<150;i++){ const cx=r()*2048, cy=90+r()*330, rw=90+r()*260, rh=14+r()*34; x.save(); x.translate(cx,cy); x.scale(rw/rh,1);
+    const gr=x.createRadialGradient(0,0,0,0,0,rh); gr.addColorStop(0,'rgba(255,255,255,'+(.10+r()*.22)+')'); gr.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=gr; x.beginPath(); x.arc(0,0,rh,0,6.3); x.fill(); x.restore(); }
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.mapping=THREE.EquirectangularReflectionMapping; return t;
+}
+const skyTex=skyTexture();
+const sky=new THREE.Mesh(new THREE.SphereGeometry(400,48,24),new THREE.MeshBasicMaterial({map:skyTex,side:THREE.BackSide,fog:false,depthWrite:false}));
+sky.rotation.y=Math.PI*.9; scene.add(sky);
+{ const pm=new THREE.PMREMGenerator(renderer); scene.environment=pm.fromEquirectangular(skyTex).texture; scene.environmentIntensity=.9; }
+
+/* ---------- luz ---------- */
+scene.add(new THREE.HemisphereLight(0xbfe3f2,0x8a6a4a,.7));
+const sun=new THREE.DirectionalLight(0xffe0b0,3.1); sun.position.set(-26,30,34); sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048); Object.assign(sun.shadow.camera,{left:-48,right:48,top:40,bottom:-40,near:5,far:140}); sun.shadow.bias=-.0004; sun.shadow.normalBias=.03;
+scene.add(sun);
+
+/* ---------- chão molhado ---------- */
+{
+  const refl=new Reflector(new THREE.PlaneGeometry(500,500),{color:0x8896a2,textureWidth:1024,textureHeight:1024,clipBias:.003});
+  refl.rotation.x=-Math.PI/2; scene.add(refl);
+  const N=2048, c=document.createElement('canvas'); c.width=c.height=N; const x=c.getContext('2d');
+  x.fillStyle='rgba(30,34,42,.9)'; x.fillRect(0,0,N,N);
+  let s=11; const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  for(let i=0;i<4200;i++){ x.fillStyle=`rgba(${r()>.5?255:0},${r()>.5?255:0},${r()>.5?255:0},.018)`; x.fillRect(r()*N,r()*N,3+r()*14,3+r()*14); }
+  const M=N/160, px=v=>(v+80)*M, pz=v=>(v+60)*M;
+  x.strokeStyle='rgba(255,255,255,.55)'; x.lineWidth=5;
+  for(let k=-6;k<=6;k++){ x.beginPath(); x.moveTo(px(k*4.5),pz(22)); x.lineTo(px(k*4.5),pz(28)); x.stroke(); }
+  x.beginPath(); x.moveTo(px(-27),pz(22)); x.lineTo(px(27),pz(22)); x.stroke();
+  x.globalCompositeOperation='destination-out';
+  for(let i=0;i<13;i++){ const cx=r()*N, cy=r()*N, rw=60+r()*170, rh=30+r()*70; x.save(); x.translate(cx,cy); x.scale(rw/rh,1);
+    const g=x.createRadialGradient(0,0,0,0,0,rh); g.addColorStop(0,'rgba(0,0,0,.92)'); g.addColorStop(.6,'rgba(0,0,0,.7)'); g.addColorStop(1,'rgba(0,0,0,0)'); x.fillStyle=g; x.beginPath(); x.arc(0,0,rh,0,6.3); x.fill(); x.restore(); }
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8;
+  const o=new THREE.Mesh(new THREE.PlaneGeometry(160,160),new THREE.MeshStandardMaterial({map:t,transparent:true,roughness:.55,metalness:.1,depthWrite:false}));
+  o.rotation.x=-Math.PI/2; o.position.set(0,.02,20); o.receiveShadow=true; scene.add(o);
+}
+
+/* ---------- peças ---------- */
+const std=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.5,metalness:.1,...o});
+const dark=std(0x23262d,{roughness:.6,metalness:.4});
+function box(w,h,d,m,x,y,z,parent=scene,shadow=true){ const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m); o.position.set(x,y,z); o.castShadow=shadow; o.receiveShadow=true; parent.add(o); return o; }
+
+/* parede de pirâmides facetadas (como o revestimento 3D das referências) */
+function facets(w,h,cell,depth,palette,parent){
+  const nx=Math.round(w/cell), ny=Math.round(h/cell);
+  const geo=new THREE.ConeGeometry(cell*.7071,depth,4,1,false); geo.rotateY(Math.PI/4); geo.rotateX(Math.PI/2); geo.translate(0,0,depth/2);
+  const im=new THREE.InstancedMesh(geo,new THREE.MeshStandardMaterial({color:0xffffff,roughness:.3,metalness:.6,flatShading:true}),nx*ny);
+  const m=new THREE.Matrix4(), col=new THREE.Color(), a=new THREE.Color(), b=new THREE.Color(); let k=0, sd=3;
+  const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  for(let j=0;j<ny;j++) for(let i=0;i<nx;i++){
+    m.makeTranslation(-w/2+(i+.5)*cell,(j+.5)*cell,0); im.setMatrixAt(k,m);
+    a.set(palette[0]); b.set(palette[1]); col.copy(a).lerp(b,r()); im.setColorAt(k++,col);
+  }
+  const g=new THREE.Group(); g.add(im); const back=new THREE.Mesh(new THREE.PlaneGeometry(w,h),std(0x15171c)); back.position.set(0,h/2,-.01); g.add(back);
+  parent.add(g); return g;
+}
+
+/* painel de cristal facetado */
+function crystal(w,h,color,parent,seed=5){
+  const sx=Math.round(w/.55), sy=Math.round(h/.55);
+  const geo=new THREE.PlaneGeometry(w,h,sx,sy); const p=geo.attributes.position; let sd=seed; const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  for(let i=0;i<p.count;i++){ let x=p.getX(i), y=p.getY(i);
+    const edge=Math.abs(x)>w/2-.01||Math.abs(y)>h/2-.01;
+    if(!edge){ x+=(r()-.5)*.38; y+=(r()-.5)*.38; }
+    p.setXYZ(i,x,y,(Math.sin(x*1.3)*Math.cos(y*.9)*.35+(r()-.5)*.55)*(edge?.4:1)); }
+  geo.computeVertexNormals();
+  const o=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color,roughness:.22,metalness:.35,flatShading:true})); o.castShadow=true; o.receiveShadow=true; parent.add(o); return o;
+}
+
+/* espaços de patrocínio */
+const slots=[];
+function slotTexture(w,h,tier){
+  const cw=Math.round(w*240), ch=Math.round(h*240), c=document.createElement('canvas'); c.width=cw; c.height=ch; const x=c.getContext('2d'), col=TIERS[tier].c;
+  const g=x.createLinearGradient(0,0,cw,ch); g.addColorStop(0,'#10131a'); g.addColorStop(1,'#1b2230'); x.fillStyle=g; x.fillRect(0,0,cw,ch);
+  x.strokeStyle=col; x.lineWidth=Math.max(4,cw*.012); x.strokeRect(x.lineWidth*1.6,x.lineWidth*1.6,cw-x.lineWidth*3.2,ch-x.lineWidth*3.2);
+  x.fillStyle=col; x.textAlign='center'; x.textBaseline='middle';
+  const u=Math.min(cw,ch*1.8);
+  x.globalAlpha=.9; x.font=`700 ${u*.07}px Bahnschrift, Arial`; x.fillText(TIERS[tier].name.toUpperCase(),cw/2,ch*.3);
+  x.globalAlpha=1; x.fillStyle='#fff'; x.font=`800 ${u*.13}px Bahnschrift, Arial`;
+  if(w>h*1.4){ x.font=`800 ${u*.105}px Bahnschrift, Arial`; x.fillText('SUA MARCA AQUI',cw/2,ch*.56); } else { x.fillText('SUA',cw/2,ch*.5); x.fillText('MARCA',cw/2,ch*.5+u*.15); x.fillText('AQUI',cw/2,ch*.5+u*.30); }
+  x.fillStyle=col; x.globalAlpha=.6; x.fillRect(cw*.3,ch*.82,cw*.4,Math.max(3,ch*.012));
+  const t=new THREE.CanvasTexture(x.canvas); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8; return t;
+}
+function slot(w,h,tier,x,y,z,parent=scene){
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:slotTexture(w,h,tier),toneMapped:false}));
+  m.position.set(x,y,z); m.userData={tier}; parent.add(m); slots.push(m); return m;
+}
+
+/* ---------- logo ---------- */
+const logoImg=new Image(); logoImg.src='logo.png';
+const logoTex=new THREE.Texture(logoImg); logoTex.colorSpace=THREE.SRGBColorSpace; logoTex.anisotropy=8; logoImg.onload=()=>{logoTex.needsUpdate=true};
+
+/* ---------- torre central ---------- */
+const tower=new THREE.Group(); scene.add(tower);
+{
+  const H=14, W=3;
+  box(W,H,W,dark,0,H/2,0,tower);
+  const pal=[0x3f8fd6,0x9fd6ff];
+  [[0,W/2,0],[Math.PI,-W/2,0],[Math.PI/2,0,W/2],[-Math.PI/2,0,-W/2]].forEach(([ry,a,b],i)=>{
+    const g=facets(W-.3,H-.3,.5,.24,pal,tower);
+    if(i<2){ g.rotation.y=ry; g.position.set(0,.15,i===0?W/2:-W/2); }
+    else { g.rotation.y=ry; g.position.set(i===2?W/2:-W/2,.15,0); }
+  });
+  for(const [x,z] of [[-1,-1],[1,-1],[-1,1],[1,1]]) box(.28,H,.28,dark,x*W/2,H/2,z*W/2,tower);
+  box(W+.5,.5,W+.5,dark,0,H+.25,0,tower);
+  box(W+.2,.3,W+.2,std(0xe9b949,{metalness:.7,roughness:.3}),0,H+.65,0,tower);
+  // placa com a logo
+  const plate=new THREE.Group(); plate.position.set(0,11.2,W/2+.34); tower.add(plate);
+  box(2.5,2.2,.18,std(0x0b0b0e,{roughness:.4}),0,0,0,plate);
+  const lg=new THREE.Mesh(new THREE.PlaneGeometry(2.3,2.3*887/1774),new THREE.MeshBasicMaterial({map:logoTex,toneMapped:false})); lg.position.z=.1; plate.add(lg);
+  const edge=new THREE.MeshBasicMaterial({color:0xe9b949,toneMapped:false});
+  for(const [w,h,x,y] of [[2.5,.05,0,1.1],[2.5,.05,0,-1.1],[.05,2.2,-1.25,0],[.05,2.2,1.25,0]]){ const e=new THREE.Mesh(new THREE.PlaneGeometry(w,h),edge); e.position.set(x,y,.1); plate.add(e); }
+}
+
+/* ---------- alas do pavilhão ---------- */
+const leds=[];
+function wing(sign){   // sign = -1 esquerda, +1 direita
+  const g=new THREE.Group(); scene.add(g);
+  const cx=sign*9.5, W=12, H=5.2, D=6, zf=2.5;
+  box(W,H,D,std(0x4b1a73,{roughness:.5}),cx,H/2,zf-D/2,g);
+  const fa=facets(W-.2,H-.2,.42,.17,[0x7a22c8,0xd23fe0],g); fa.position.set(cx,.1,zf);
+  box(W+.4,.35,D+.5,std(0x8b34d6,{roughness:.35,metalness:.4}),cx,H+.17,zf-D/2+.1,g);     // fascia superior
+  // faixa de LED na platibanda
+  const led=new THREE.Mesh(new THREE.BoxGeometry(W+.45,.1,.1),new THREE.MeshBasicMaterial({color:0xff9a2e,toneMapped:false})); led.position.set(cx,H-.1,zf+.62); g.add(led); leds.push(led);
+  // entrada de vidro
+  const dx=sign*7.2;
+  const glass=new THREE.Mesh(new THREE.PlaneGeometry(4.6,3.1),new THREE.MeshStandardMaterial({color:0x1b4a5a,roughness:.1,metalness:.6,emissive:0xffa24a,emissiveIntensity:.28,transparent:true,opacity:.88}));
+  glass.position.set(dx,1.6,zf+.4); g.add(glass);
+  for(let i=-2;i<=2;i++) box(.05,3.1,.05,dark,dx+i*1.15,1.6,zf+.42,g,false);
+  // letreiro (Cota Ouro)
+  const sg=new THREE.Group(); sg.position.set(dx,4.15,zf+.55); g.add(sg);
+  box(6.2,1.95,.55,std(0x2c7fa8,{roughness:.25,metalness:.5}),0,0,0,sg);
+  slot(5.6,1.5,'ouro',0,0,.29,sg);
+  // pilares inclinados da entrada
+  for(const s of [-1,1]){ const p=box(.34,3.4,.34,std(0x3a86b5,{roughness:.3,metalness:.5}),dx+s*2.55,1.7,zf+.55,g); p.rotation.z=-s*.1; }
+  // barbatana de cristal (ponta externa)
+  const fin=new THREE.Group(); fin.position.set(sign*15.9,4.6,zf-1.1); fin.rotation.y=sign*-.28; g.add(fin);
+  const c1=crystal(5.6,9.2,0x58c0ff,fin,sign>0?9:21); c1.rotation.z=sign*.12;
+  const pur=new THREE.Mesh(new THREE.PlaneGeometry(4.2,8),new THREE.MeshStandardMaterial({color:0x7d21d0,roughness:.35,metalness:.4,side:THREE.DoubleSide})); pur.position.set(-sign*3.7,-.4,-.4); pur.rotation.z=sign*.5; pur.castShadow=true; fin.add(pur);
+  return g;
+}
+wing(-1); wing(1);
+// fundo do pavilhão (volume baixo atrás da torre)
+box(20,4.2,5,std(0x7a22c8,{roughness:.5}),0,2.1,-1.6);
+{ const f=facets(19.6,4.1,.42,.16,[0x7a22c8,0xd23fe0],scene); f.position.set(0,.05,.95); }
+
+/* ---------- praça: totens Prata ---------- */
+for(const x of [-17.5,-14,14,17.5]){
+  const g=new THREE.Group(); g.position.set(x,0,13.5); scene.add(g);
+  box(.7,.3,.5,dark,0,.15,0,g);
+  box(.16,4.1,.16,dark,0,2.2,-.08,g);
+  box(1.6,3.45,.2,std(0x1f7f9e,{roughness:.35,metalness:.4}),0,2.4,-.1,g);
+  box(1.7,.16,.3,std(0xff8a1f,{roughness:.35}),0,4.2,-.05,g);
+  slot(1.36,3.2,'prata',0,2.4,.02,g);
+}
+
+/* ---------- muro de marcas: Bronze ---------- */
+{
+  const g=new THREE.Group(); g.position.set(0,0,13); scene.add(g);
+  box(25,2.7,.5,std(0x1f7f9e,{roughness:.4,metalness:.3}),0,1.35,0,g);
+  box(25.4,.22,.8,std(0xff8a1f,{roughness:.35}),0,2.8,0,g);
+  box(25.4,.18,.7,dark,0,.09,0,g);
+  for(let i=0;i<8;i++) slot(2.5,1.75,'bronze',-10.5+i*3,1.4,.27,g);
+}
+
+/* ---------- postes ---------- */
+function lamp(x,z,face){
+  const g=new THREE.Group(); g.position.set(x,0,z); g.rotation.y=face; scene.add(g);
+  const m=std(0xb7bcc4,{metalness:.7,roughness:.35});
+  box(.16,8.5,.16,m,0,4.25,0,g); const arm=box(2.2,.1,.1,m,1.0,8.4,0,g); arm.rotation.z=.08;
+  const head=new THREE.Mesh(new THREE.BoxGeometry(.9,.12,.38),new THREE.MeshBasicMaterial({color:0xfff2cf,toneMapped:false})); head.position.set(2.05,8.25,0); g.add(head);
+}
+lamp(-21,9,.2); lamp(21,9,Math.PI-.2); lamp(-23,-6,.3); lamp(23,-6,Math.PI-.3);
+
+/* ---------- árvores ---------- */
+function tree(x,z,s,leaf){
+  const g=new THREE.Group(); g.position.set(x,0,z); g.scale.setScalar(s); scene.add(g);
+  box(.5,4.5,.5,std(0x5b4636,{roughness:.9}),0,2.2,0,g);
+  let sd=Math.round(x*7+z*13+99); const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  for(let i=0;i<7;i++){ const b=new THREE.Mesh(new THREE.IcosahedronGeometry(1.6+r()*1.3,1),new THREE.MeshStandardMaterial({color:new THREE.Color(leaf[i%leaf.length]).offsetHSL(0,0,(r()-.5)*.08),roughness:.8,flatShading:true}));
+    b.position.set((r()-.5)*4,5.4+r()*3.4,(r()-.5)*4); b.castShadow=true; g.add(b); }
+}
+tree(-27,-1,1.5,[0xd9a43d,0xc98a2c,0x9aa83a]); tree(-33,8,1.3,[0xd9a43d,0xe4b955]); tree(-24,-12,1.6,[0x4c8a3c,0x6a9a3a]);
+tree(27,-1,1.5,[0xd9a43d,0xc98a2c,0x9aa83a]); tree(33,8,1.3,[0xd9a43d,0xe4b955]); tree(24,-12,1.6,[0x4c8a3c,0x6a9a3a]);
+
+/* ====== câmera, vistas e cartão ====== */
+const VIEWS={
+  geral:[[0,8,44],[0,4.8,4]],
+  torre:[[9,8.5,15],[0,8.5,0]],
+  ouro:[[0,6,30],[0,4,2.5]],
+  prata:[[2,4.2,38],[0,2.6,12]],
+  bronze:[[0,2.3,23],[0,1.5,13]]
+};
+let fly=null;
+function go(name,instant){
+  const [p,t]=VIEWS[name]; document.querySelectorAll('#dock button').forEach(b=>b.classList.toggle('on',b.dataset.v===name));
+  document.querySelectorAll('.tier').forEach(b=>b.classList.toggle('on',b.dataset.t===name));
+  if(instant||shot){ camera.position.set(...p); controls.target.set(...t); return; }
+  fly={t0:performance.now(),d:1200,p0:camera.position.clone(),t0v:controls.target.clone(),p1:new THREE.Vector3(...p),t1:new THREE.Vector3(...t)};
+}
+function openCard(tier){
+  const T=TIERS[tier], card=$('#card'); card.style.setProperty('--c',T.c);
+  card.querySelector('small').textContent=T.name; card.querySelector('h3').textContent={ouro:'Letreiro da fachada',prata:'Totem da praça',bronze:'Placa do muro de marcas'}[tier];
+  card.querySelector('p').textContent=T.txt; card.classList.add('show');
+  const a=$('#cta'); const msg=encodeURIComponent('Olá! Tenho interesse na '+T.name+' do Bloco do Dolce 2027.');
+  if(CONTATO.whatsapp){ a.href='https://wa.me/'+CONTATO.whatsapp+'?text='+msg; a.hidden=false; }
+  else if(CONTATO.email){ a.href='mailto:'+CONTATO.email+'?subject='+encodeURIComponent('Patrocínio '+T.name)+'&body='+msg; a.hidden=false; }
+  else a.hidden=true;
+}
+$('#card .x').onclick=()=>$('#card').classList.remove('show');
+document.querySelectorAll('#dock button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+document.querySelectorAll('.tier').forEach(b=>b.onclick=()=>{go(b.dataset.t); openCard(b.dataset.t);});
+addEventListener('keydown',e=>{const n=['geral','torre','ouro','prata','bronze'][+e.key-1]; if(n) go(n); if(e.key==='Escape') $('#card').classList.remove('show');});
+
+/* hover e clique nos espaços */
+const ray=new THREE.Raycaster(), ptr=new THREE.Vector2(); let hover=null, down=null;
+function pick(e){ const r=renderer.domElement.getBoundingClientRect(); ptr.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1); ray.setFromCamera(ptr,camera); const h=ray.intersectObjects(slots,false)[0]; return h&&h.object; }
+renderer.domElement.addEventListener('pointermove',e=>{ if(e.buttons) return; const o=pick(e); if(o!==hover){ if(hover){hover.material.color.setScalar(1); hover.scale.setScalar(1);} hover=o; if(o){o.material.color.setScalar(1.35); o.scale.setScalar(1.04);} renderer.domElement.style.cursor=o?'pointer':'grab'; }});
+renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]; fly=null;});
+renderer.domElement.addEventListener('pointerup',e=>{ if(!down) return; const moved=Math.hypot(e.clientX-down[0],e.clientY-down[1])>5; down=null; if(moved) return; const o=pick(e); if(o) openCard(o.userData.tier); });
+
+/* ---------- loop ---------- */
+function resize(){ const w=innerWidth,h=innerHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.fov=w<h?60:42; camera.updateProjectionMatrix(); }
+addEventListener('resize',resize); resize();
+go('geral',true);
+const hv=location.hash.slice(1); if(VIEWS[hv]) go(hv,true);
+if(shot){ document.getElementById('load').style.display='none'; $('#hint').style.display='none'; }
+
+let frames=0; const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+renderer.setAnimationLoop(t=>{
+  if(fly){ const k=Math.min(1,(performance.now()-fly.t0)/fly.d), e=ease(k); camera.position.lerpVectors(fly.p0,fly.p1,e); controls.target.lerpVectors(fly.t0v,fly.t1,e); if(k>=1) fly=null; }
+  const hue=(t*.00004)%1; leds.forEach((l,i)=>l.material.color.setHSL(.08+.75*Math.abs(Math.sin(t*.0004+i)),.95,.58));
+  controls.update(); renderer.render(scene,camera);
+  if(++frames===3){ const l=$('#load'); l.style.opacity=0; setTimeout(()=>l.remove(),800); setTimeout(()=>{$('#hint').style.opacity=0},6000); }
+});
+</script>
+</body>
+</html>
